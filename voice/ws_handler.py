@@ -41,6 +41,8 @@ from voice.speech import (
     create_tts_engine,
 )
 
+logger = logging.getLogger("voice.websocket")
+
 # Optional Agora integration
 AGORA_ENABLED = os.getenv("AGORA_ENABLED", "false").lower() in ["true", "1", "yes"]
 if AGORA_ENABLED:
@@ -50,8 +52,6 @@ if AGORA_ENABLED:
     except ImportError as e:
         logger.warning(f"AGORA_ENABLED=true but Agora SDK not available: {e}")
         AGORA_ENABLED = False
-
-logger = logging.getLogger("voice.websocket")
 
 
 class SileroVADDetector:
