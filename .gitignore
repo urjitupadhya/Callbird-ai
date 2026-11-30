@@ -39,3 +39,4 @@ nginx/ssl/
 
 .env
 .env.backup
+concurrent_test_report.json
