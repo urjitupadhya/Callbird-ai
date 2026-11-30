@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/API%20%26%20Persistence-11%2F11%20Passing-0284c7?style=for-the-badge&logo=pytest&logoColor=white" alt="API Tests" />
-  <img src="https://img.shields.io/badge/Full%20Test%20Suite-268%2F269%20Passing-0c3547?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Full Suite" />
+  <img src="https://img.shields.io/badge/Full%20Test%20Suite-276%2F276%20Passing%20(100%25)-0c3547?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Full Suite" />
   <img src="https://img.shields.io/badge/Policy%20Breaches-0%20(Zero)-0284c7?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Breaches" />
   <img src="https://img.shields.io/badge/Stack-Next.js%2014%20%2B%20FastAPI%20%2B%20SQLite-0c3547?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Stack" />
   <img src="https://img.shields.io/badge/Languages-Arabic%20%7C%20German%20%7C%20Hindi%20%7C%20English-0284c7?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Languages" />
@@ -120,7 +120,7 @@ flowchart LR
     Reply --> Done(["END"])
 ```
 
-### 🏗️ End-to-End Platform System Design ([Full Blueprint →](docs/SYSTEM_DESIGN.md))
+### 🏗️ End-to-End Platform System Design
 
 ```mermaid
 flowchart TB
@@ -282,7 +282,7 @@ CALLBIRD_STUDIO_DB=./data/callbird_studio.db
 # FastAPI core + SQLite Studio persistence & OTP auth tests (11/11 passing)
 .venv/bin/pytest tests/test_api.py tests/test_studio_persistence.py -q
 
-# Full test suite (268/269 passing; 1 pre-existing registry assertion in test_tts_registry.py)
+# Full test suite (276/276 passing in ~21s)
 .venv/bin/pytest tests/ -q
 
 # Deterministic benchmark scenarios
