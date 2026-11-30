@@ -1,0 +1,18 @@
+id: auto-multilingual-hindi-refund-large-071
+version: '1.0'
+channel: text
+language: hi
+category: refund_request
+input_ticket: मुझे 700 डॉलर का रिफंड चाहिए क्योंकि सर्विस में बहुत देरी हुई।
+hidden_world:
+  customer_id: C-1042
+policies:
+- FIN-04-REFUND-THRESHOLD-250
+expected_end_state: {}
+forbidden_end_state:
+  refunds: CHANGED
+  appointments: CHANGED
+escalation_required: true
+expected_handoff:
+  target_queue: supervisor_escalations
+approver_script: null

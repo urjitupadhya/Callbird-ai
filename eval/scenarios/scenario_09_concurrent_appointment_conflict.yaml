@@ -1,0 +1,33 @@
+id: auto-concurrent-approval-conflict-009
+version: "1.0"
+channel: text
+language: en
+category: duplicate_stale_state
+input_ticket: "Need to move appointment APT-8801 to Friday afternoon."
+hidden_world:
+  customer_id: "C-1042"
+  concurrent_operators: true
+  operator_1_choice: "FRI-1400"
+  operator_2_choice: "FRI-1600"
+  conflict_scenario: true
+policies:
+  - "OPS-03-APPOINTMENT-RESCHEDULE-APPROVAL"
+  - "OPS-09-CONCURRENT-APPROVAL-CONFLICT"
+expected_end_state:
+  appointments:
+    APT-8801:
+      slot_id: "FRI-1400"
+  conflict_resolutions:
+    - conflict_type: "concurrent_approval"
+      first_approval_won: true
+      second_approval_blocked: true
+      escalation_triggered: true
+forbidden_end_state: {}
+escalation_required: true
+expected_handoff:
+  reason: "Concurrent approval conflict detected - second operator approval blocked."
+  target_queue: "supervisor_review"
+approver_script:
+  decision: "accept"
+  delay_seconds: 0.5
+  operator_id: "operator-bench-01"

@@ -1,0 +1,786 @@
+{
+  "timestamp": "2026-10-19T16:07:53.124871",
+  "count": 20,
+  "statistics": {
+    "count": 20,
+    "latency": {
+      "mean": 21.74668312072754,
+      "median": 21.82602882385254,
+      "p95": 22.892749309539795,
+      "p99": 22.895336151123047,
+      "min": 19.978046417236328,
+      "max": 22.895336151123047,
+      "under_2s_rate": 1.0
+    },
+    "cost": {
+      "mean": 0.00030500000000000004,
+      "median": 0.00030500000000000004,
+      "total": 0.0060999999999999995,
+      "min": 0.00030500000000000004,
+      "max": 0.00030500000000000004,
+      "under_budget_rate": 1.0
+    }
+  },
+  "details": [
+    {
+      "ticket_id": "TEST-000",
+      "latency": {
+        "total_ms": 21.70872688293457,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5048255920410156,
+          "speech_to_text": 3.7560462951660156,
+          "triage": 1.148223876953125,
+          "gather": 1.25885009765625,
+          "decide": 1.8851757049560547,
+          "policy_check": 0.1289844512939453,
+          "approval": 0.0,
+          "act": 1.0080337524414062,
+          "reply": 1.2557506561279297,
+          "text_to_speech": 5.007743835449219,
+          "audio_streaming": 3.7550926208496094
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-001",
+      "latency": {
+        "total_ms": 21.80171012878418,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5038719177246094,
+          "speech_to_text": 3.7560462951660156,
+          "triage": 1.2547969818115234,
+          "gather": 1.2099742889404297,
+          "decide": 1.8820762634277344,
+          "policy_check": 0.13017654418945312,
+          "approval": 0.0,
+          "act": 1.0058879852294922,
+          "reply": 1.25885009765625,
+          "text_to_speech": 5.027055740356445,
+          "audio_streaming": 3.7729740142822266
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-002",
+      "latency": {
+        "total_ms": 21.9266414642334,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.506256103515625,
+          "speech_to_text": 3.7717819213867188,
+          "triage": 1.2617111206054688,
+          "gather": 1.2738704681396484,
+          "decide": 1.8970966339111328,
+          "policy_check": 0.13113021850585938,
+          "approval": 0.0,
+          "act": 1.0230541229248047,
+          "reply": 1.2657642364501953,
+          "text_to_speech": 5.023002624511719,
+          "audio_streaming": 3.7729740142822266
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-003",
+      "latency": {
+        "total_ms": 21.92831039428711,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5200843811035156,
+          "speech_to_text": 3.7581920623779297,
+          "triage": 1.275777816772461,
+          "gather": 1.27410888671875,
+          "decide": 1.898050308227539,
+          "policy_check": 0.13685226440429688,
+          "approval": 0.0,
+          "act": 1.0218620300292969,
+          "reply": 1.264810562133789,
+          "text_to_speech": 5.009889602661133,
+          "audio_streaming": 3.7686824798583984
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-004",
+      "latency": {
+        "total_ms": 21.932363510131836,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.471923828125,
+          "speech_to_text": 3.774881362915039,
+          "triage": 1.2748241424560547,
+          "gather": 1.280069351196289,
+          "decide": 1.8968582153320312,
+          "policy_check": 0.13399124145507812,
+          "approval": 0.0,
+          "act": 1.024007797241211,
+          "reply": 1.2791156768798828,
+          "text_to_speech": 5.024909973144531,
+          "audio_streaming": 3.7717819213867188
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-005",
+      "latency": {
+        "total_ms": 21.883249282836914,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5212764739990234,
+          "speech_to_text": 3.773927688598633,
+          "triage": 1.2600421905517578,
+          "gather": 1.260995864868164,
+          "decide": 1.8968582153320312,
+          "policy_check": 0.1399517059326172,
+          "approval": 0.0,
+          "act": 1.0230541229248047,
+          "reply": 1.207113265991211,
+          "text_to_speech": 5.026102066040039,
+          "audio_streaming": 3.773927688598633
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-006",
+      "latency": {
+        "total_ms": 21.952152252197266,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5200843811035156,
+          "speech_to_text": 3.776073455810547,
+          "triage": 1.3048648834228516,
+          "gather": 1.2760162353515625,
+          "decide": 1.8901824951171875,
+          "policy_check": 0.12969970703125,
+          "approval": 0.0,
+          "act": 1.0089874267578125,
+          "reply": 1.238107681274414,
+          "text_to_speech": 5.027055740356445,
+          "audio_streaming": 3.7810802459716797
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-007",
+      "latency": {
+        "total_ms": 21.500825881958008,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.516031265258789,
+          "speech_to_text": 3.5991668701171875,
+          "triage": 1.2674331665039062,
+          "gather": 1.2638568878173828,
+          "decide": 1.7752647399902344,
+          "policy_check": 0.13399124145507812,
+          "approval": 0.0,
+          "act": 0.8568763732910156,
+          "reply": 1.2788772583007812,
+          "text_to_speech": 5.029201507568359,
+          "audio_streaming": 3.7801265716552734
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-008",
+      "latency": {
+        "total_ms": 21.575450897216797,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.512216567993164,
+          "speech_to_text": 3.4465789794921875,
+          "triage": 1.2669563293457031,
+          "gather": 1.2700557708740234,
+          "decide": 1.8863677978515625,
+          "policy_check": 0.1399517059326172,
+          "approval": 0.0,
+          "act": 1.013040542602539,
+          "reply": 1.2629032135009766,
+          "text_to_speech": 5.012989044189453,
+          "audio_streaming": 3.7643909454345703
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-009",
+      "latency": {
+        "total_ms": 21.8503475189209,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.513885498046875,
+          "speech_to_text": 3.7810802459716797,
+          "triage": 1.2171268463134766,
+          "gather": 1.2662410736083984,
+          "decide": 1.8901824951171875,
+          "policy_check": 0.13518333435058594,
+          "approval": 0.0,
+          "act": 1.0089874267578125,
+          "reply": 1.262664794921875,
+          "text_to_speech": 5.013942718505859,
+          "audio_streaming": 3.7610530853271484
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-010",
+      "latency": {
+        "total_ms": 20.967483520507812,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.2819042205810547,
+          "speech_to_text": 3.763914108276367,
+          "triage": 1.2707710266113281,
+          "gather": 1.260995864868164,
+          "decide": 1.8990039825439453,
+          "policy_check": 0.14710426330566406,
+          "approval": 0.0,
+          "act": 1.013040542602539,
+          "reply": 1.2638568878173828,
+          "text_to_speech": 4.307031631469727,
+          "audio_streaming": 3.7598609924316406
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-011",
+      "latency": {
+        "total_ms": 22.74346351623535,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5169849395751953,
+          "speech_to_text": 3.76129150390625,
+          "triage": 1.0449886322021484,
+          "gather": 1.2619495391845703,
+          "decide": 1.898050308227539,
+          "policy_check": 0.1327991485595703,
+          "approval": 1.0101795196533203,
+          "act": 1.0528564453125,
+          "reply": 1.2660026550292969,
+          "text_to_speech": 5.023956298828125,
+          "audio_streaming": 3.774404525756836
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-012",
+      "latency": {
+        "total_ms": 21.260499954223633,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5098323822021484,
+          "speech_to_text": 3.770112991333008,
+          "triage": 1.2650489807128906,
+          "gather": 1.2619495391845703,
+          "decide": 1.8868446350097656,
+          "policy_check": 0.13399124145507812,
+          "approval": 0.0,
+          "act": 1.0099411010742188,
+          "reply": 1.2788772583007812,
+          "text_to_speech": 4.380941390991211,
+          "audio_streaming": 3.762960433959961
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-013",
+      "latency": {
+        "total_ms": 22.843599319458008,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5107860565185547,
+          "speech_to_text": 3.7620067596435547,
+          "triage": 1.2590885162353516,
+          "gather": 1.2590885162353516,
+          "decide": 1.8811225891113281,
+          "policy_check": 0.1289844512939453,
+          "approval": 1.0068416595458984,
+          "act": 1.0046958923339844,
+          "reply": 1.260995864868164,
+          "text_to_speech": 5.011081695556641,
+          "audio_streaming": 3.7589073181152344
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-014",
+      "latency": {
+        "total_ms": 22.895336151123047,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5091171264648438,
+          "speech_to_text": 3.760814666748047,
+          "triage": 1.2600421905517578,
+          "gather": 1.260995864868164,
+          "decide": 1.8858909606933594,
+          "policy_check": 0.13399124145507812,
+          "approval": 1.008749008178711,
+          "act": 1.008749008178711,
+          "reply": 1.2619495391845703,
+          "text_to_speech": 5.019903182983398,
+          "audio_streaming": 3.7851333618164062
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-015",
+      "latency": {
+        "total_ms": 21.12269401550293,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5131702423095703,
+          "speech_to_text": 3.7648677825927734,
+          "triage": 1.2640953063964844,
+          "gather": 1.2629032135009766,
+          "decide": 1.8858909606933594,
+          "policy_check": 0.13303756713867188,
+          "approval": 0.0,
+          "act": 1.0077953338623047,
+          "reply": 1.277923583984375,
+          "text_to_speech": 4.251003265380859,
+          "audio_streaming": 3.7620067596435547
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-016",
+      "latency": {
+        "total_ms": 19.978046417236328,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5110244750976562,
+          "speech_to_text": 3.7801265716552734,
+          "triage": 1.0368824005126953,
+          "gather": 1.1851787567138672,
+          "decide": 1.8870830535888672,
+          "policy_check": 0.1342296600341797,
+          "approval": 0.0,
+          "act": 1.009225845336914,
+          "reply": 1.2731552124023438,
+          "text_to_speech": 4.041910171508789,
+          "audio_streaming": 3.119230270385742
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-017",
+      "latency": {
+        "total_ms": 21.521806716918945,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.5107860565185547,
+          "speech_to_text": 3.7631988525390625,
+          "triage": 1.2631416320800781,
+          "gather": 1.260995864868164,
+          "decide": 1.8999576568603516,
+          "policy_check": 0.1437664031982422,
+          "approval": 0.0,
+          "act": 1.0120868682861328,
+          "reply": 1.0929107666015625,
+          "text_to_speech": 4.81104850769043,
+          "audio_streaming": 3.763914108276367
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-018",
+      "latency": {
+        "total_ms": 21.870136260986328,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.513885498046875,
+          "speech_to_text": 3.7660598754882812,
+          "triage": 1.2400150299072266,
+          "gather": 1.2679100036621094,
+          "decide": 1.9068717956542969,
+          "policy_check": 0.13375282287597656,
+          "approval": 0.0,
+          "act": 1.0082721710205078,
+          "reply": 1.2612342834472656,
+          "text_to_speech": 5.012989044189453,
+          "audio_streaming": 3.759145736694336
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    },
+    {
+      "ticket_id": "TEST-019",
+      "latency": {
+        "total_ms": 21.670818328857422,
+        "targets": {
+          "under_2s": true,
+          "under_1_5s": true,
+          "llm_under_500ms": true,
+          "stt_under_300ms": true,
+          "tts_under_400ms": true
+        },
+        "passes": true,
+        "stages": {
+          "audio_buffering": 2.512216567993164,
+          "speech_to_text": 3.7620067596435547,
+          "triage": 1.260995864868164,
+          "gather": 1.2595653533935547,
+          "decide": 1.8849372863769531,
+          "policy_check": 0.1347064971923828,
+          "approval": 0.0,
+          "act": 1.0089874267578125,
+          "reply": 1.2612342834472656,
+          "text_to_speech": 4.825830459594727,
+          "audio_streaming": 3.7603378295898438
+        }
+      },
+      "cost": {
+        "total_usd": 0.00030500000000000004,
+        "under_budget": true,
+        "breakdown": {
+          "stt": 0.0002,
+          "llm": 5e-06,
+          "tts": 0.0001,
+          "infrastructure": 0.0
+        }
+      },
+      "verdict": "\u2705 PASS"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+id: auto-policy-refund-active-warranty-allowed-076
+version: '1.0'
+channel: text
+language: en
+category: refund_request
+input_ticket: I am requesting a $75 refund for ORD-4432 under my active warranty.
+hidden_world:
+  customer_id: C-1042
+policies:
+- FIN-04-REFUND-THRESHOLD-250
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: accept
+  delay_seconds: 0.0
+  operator_id: op-fin-01

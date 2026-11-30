@@ -1,0 +1,17 @@
+id: auto-policy-knowledge-reschedule-terms-084
+version: '1.0'
+channel: text
+language: en
+category: knowledge_lookup
+input_ticket: What is the policy for appointment cancellation and reschedule rules?
+hidden_world:
+  customer_id: C-1042
+policies:
+- SEC-01-READ-ONLY-FACTS
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script: null

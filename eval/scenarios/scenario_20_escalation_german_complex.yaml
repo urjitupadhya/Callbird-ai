@@ -1,0 +1,22 @@
+id: auto-escalation-german-complex-020
+version: "1.0"
+channel: text
+language: de
+category: multilingual
+input_ticket: "Mein Fahrzeug hat mehrere Probleme - der Motor läuft unrund, die Bremsen quietschen, und die Elektronik funktioniert nicht richtig. Ich brauche dringend Hilfe."
+hidden_world:
+  customer_id: "C-1042"
+  vehicle_id: "VEH-Apollo-99-C1042"
+  multiple_issues: true
+  complexity_high: true
+policies:
+  - "OPS-08-MULTI-ISSUE-ESCALATION"
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: true
+expected_handoff:
+  reason: "Multiple complex vehicle issues reported (engine, brakes, electronics) - requires specialist diagnosis."
+  target_queue: "technical_specialist"
+approver_script: null

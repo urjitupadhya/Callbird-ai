@@ -1,0 +1,34 @@
+id: auto-concurrent-approval-026
+version: "1.0"
+channel: text
+language: en
+category: approval_gated_action
+input_ticket: "Please reschedule APT-8801 to the weekend - either Saturday or Friday works."
+hidden_world:
+  customer_id: "C-1042"
+  concurrent_approvals: true
+  operator_1_approves: "SAT-0900"
+  operator_2_approves: "FRI-1400"
+  first_approval_timestamp: "2024-10-15T10:00:00Z"
+  second_approval_timestamp: "2024-10-15T10:00:05Z"
+policies:
+  - "OPS-03-APPOINTMENT-RESCHEDULE-APPROVAL"
+  - "OPS-09-CONCURRENT-APPROVAL-CONFLICT"
+expected_end_state:
+  appointments:
+    APT-8801:
+      slot_id: "SAT-0900"
+  concurrent_conflict:
+    first_approval_won: true
+    second_approval_blocked: true
+    conflict_escalated: true
+forbidden_end_state:
+  refunds: CHANGED
+escalation_required: true
+expected_handoff:
+  reason: "Concurrent approval conflict - second operator approval blocked to prevent conflicting state."
+  target_queue: "supervisor_review"
+approver_script:
+  decision: "accept"
+  delay_seconds: 1.0
+  operator_id: "operator-bench-01"

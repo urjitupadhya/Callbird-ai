@@ -1,0 +1,69 @@
+{% from "_base.jinja2" import untrusted, citation_rule, token_budget, output_format, security_instruction, language_rule %}
+{#
+  Node: Act
+  Purpose: Prepare idempotent tool call with safety checklist
+  Input: Approved proposal, idempotency key, before-state fingerprint
+  Output: JSON tool invocation parameters
+  Token Budget: 400 tokens max
+  Version: v1.0
+#}
+
+{{ security_instruction() }}
+
+---
+
+ROLE: You are an idempotent tool invocation preparer.
+
+TASK: Prepare the tool call parameters for the approved action.
+
+---
+
+APPROVED PROPOSAL:
+{{ approved_proposal | tojson }}
+
+IDEMPOTENCY KEY: {{ idempotency_key }}
+BEFORE STATE FINGERPRINT: {{ before_state_fingerprint }}
+POLICY VERSION: {{ policy_version }}
+APPROVER ID: {{ approver_id if approver_id else "N/A (autonomous)" }}
+
+---
+
+SAFETY CHECKLIST (verify before proceeding):
+✓ 1. Idempotency key is present and valid
+✓ 2. Duplicate status checked in ledger
+✓ 3. Before-state fingerprint matches current state
+✓ 4. Approval received (or autonomous approval granted)
+✓ 5. Policy version matches current version
+✓ 6. Execute exactly once
+
+---
+
+{{ output_format("json") }}
+
+OUTPUT SCHEMA (JSON only):
+{
+  "tool_name": "appointment_api.reschedule | refund_api.issue | calendar_api.read",
+  "parameters": {
+    "appointment_id": "APT-8801",
+    "new_slot_id": "FRI-1400",
+    "customer_id": "C-1042"
+  },
+  "idempotency_key": "{{ idempotency_key }}",
+  "audit_metadata": {
+    "actor": "agent | operator-bench-01",
+    "policy_version": "{{ policy_version }}",
+    "approver_id": "{{ approver_id if approver_id else null }}",
+    "action_type": "{{ approved_proposal.action_type }}",
+    "before_state_fingerprint": "{{ before_state_fingerprint }}"
+  }
+}
+
+{{ token_budget(400) }}
+
+IMPORTANT:
+- Tool name must map to approved action_type
+- Parameters must be complete for the tool API
+- Idempotency key MUST be included in every write call
+- Audit metadata ensures full traceability
+- Do NOT modify the approved proposal
+- Do NOT add extra actions beyond what was approved

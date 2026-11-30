@@ -1,0 +1,34 @@
+
+> callbird-website@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.5
+  - Experiments (use with caution):
+    · optimizeCss
+
+   Creating an optimized production build ...
+Failed to compile.
+
+./content/scenes.ts
+Error: 
+  [31mx[0m Expected ',', got 't'
+    ,-[[36;1;4m/Users/urjitupadhyay/Desktop/Voive agent/frontend/content/scenes.ts[0m:52:1]
+ [2m52[0m |     theme: 0,
+ [2m53[0m |     camera: { spline: 0.08, fov: 65, roll: 0 },
+ [2m54[0m |     copy: {
+ [2m55[0m |       h1: 'Customers don't want a menu. They want an answer.',
+    : [31;1m                         ^[0m
+ [2m56[0m |       body: 'Appointments. Warranty claims. Refunds. Tech questions. At any hour.',
+ [2m57[0m |     },
+ [2m58[0m |     audio: { drone: 0.5 },
+    `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./content/scenes.ts
+./app/page.tsx
+
+
+> Build failed because of webpack errors

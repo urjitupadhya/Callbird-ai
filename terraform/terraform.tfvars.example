@@ -1,0 +1,91 @@
+#============================================================================
+# TERRAFORM VARIABLES - PRODUCTION
+# Copy this file to terraform.tfvars and fill in your values
+#============================================================================
+
+#------------------------------------------------------------------------------
+# General
+#------------------------------------------------------------------------------
+
+project_name = "voive-agent"
+environment  = "prod"
+aws_region   = "us-east-1"
+owner        = "devops@yourdomain.com"
+
+#------------------------------------------------------------------------------
+# VPC
+#------------------------------------------------------------------------------
+
+vpc_cidr = "10.0.0.0/16"
+
+#------------------------------------------------------------------------------
+# RDS PostgreSQL
+#------------------------------------------------------------------------------
+
+rds_instance_class          = "db.t3.medium"     # 2 vCPU, 4GB RAM
+rds_allocated_storage       = 100                 # Initial 100GB
+rds_max_allocated_storage   = 500                 # Auto-scale to 500GB
+rds_multi_az                = true                # High availability
+rds_backup_retention_days   = 30                  # 30 days backup
+
+# REQUIRED: Set strong passwords
+rds_master_username = "voive_admin"
+rds_master_password = "CHANGE_ME_min_16_chars_required!"  # ⚠️ CHANGE THIS
+rds_database_name   = "voive_agent"
+
+#------------------------------------------------------------------------------
+# ElastiCache Redis
+#------------------------------------------------------------------------------
+
+redis_node_type             = "cache.t3.medium"   # 2 vCPU, 3GB
+redis_num_nodes             = 2                   # 1 primary + 1 replica
+redis_automatic_failover    = true                # Auto-failover enabled
+
+# REQUIRED: Set strong auth token
+redis_auth_token = "CHANGE_ME_min_32_chars_required_use_secure_random_string!"  # ⚠️ CHANGE THIS
+
+#------------------------------------------------------------------------------
+# ECS
+#------------------------------------------------------------------------------
+
+# Update with your ECR image URL
+container_image  = "123456789.dkr.ecr.us-east-1.amazonaws.com/voive-agent:latest"
+container_port   = 8000
+
+# Task resources
+ecs_task_cpu     = 1024  # 1 vCPU
+ecs_task_memory  = 2048  # 2GB
+
+# Autoscaling
+ecs_desired_count = 2    # Start with 2 tasks
+ecs_min_capacity  = 2    # Minimum 2 tasks
+ecs_max_capacity  = 10   # Maximum 10 tasks
+
+# Secrets from AWS Secrets Manager
+ecs_secrets = [
+  {
+    name      = "GEMINI_API_KEY"
+    valueFrom = "arn:aws:secretsmanager:us-east-1:YOUR_ACCOUNT:secret:voive/gemini-api-key-XXXXX"
+  },
+  {
+    name      = "AGORA_APP_CERTIFICATE"
+    valueFrom = "arn:aws:secretsmanager:us-east-1:YOUR_ACCOUNT:secret:voive/agora-cert-XXXXX"
+  }
+]
+
+#------------------------------------------------------------------------------
+# Load Balancer
+#------------------------------------------------------------------------------
+
+# ACM Certificate ARN (get from AWS Certificate Manager)
+# Leave empty if using HTTP only (not recommended for production)
+acm_certificate_arn = "arn:aws:acm:us-east-1:YOUR_ACCOUNT:certificate/XXXXX-XXXXX"
+
+#------------------------------------------------------------------------------
+# Autoscaling
+#------------------------------------------------------------------------------
+
+cpu_target_value       = 70   # Scale up at 70% CPU
+memory_target_value    = 80   # Scale up at 80% memory
+scale_up_cooldown      = 60   # Wait 1 min before scaling up again
+scale_down_cooldown    = 300  # Wait 5 min before scaling down

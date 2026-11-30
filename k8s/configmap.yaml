@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: voive-config
+  namespace: default
+  labels:
+    app: voive-agent
+data:
+  # LLM Configuration
+  LLM_PROVIDER: "gemini"
+  LLM_MODEL: "gemini-2.0-flash-exp"
+  LLM_TEMPERATURE: "0.7"
+  
+  # Voice Infrastructure
+  AGORA_REGION: "ap"
+  
+  # STT/TTS Configuration
+  STT_PROVIDER: "sarvam"
+  TTS_PROVIDER: "sarvam"
+  
+  # Application Settings
+  MAX_WORKERS: "4"
+  LOG_LEVEL: "info"
+  CORS_ALLOW_ORIGINS: "https://replace-with-your-dashboard.example.com"
+  PERSIST_TENANTS: "true"
+  KNOWLEDGE_BACKEND: "pgvector"
+  EMBEDDING_MODEL: "text-embedding-3-small"
+  VECTOR_DIMENSIONS: "1536"
+  KNOWLEDGE_MIN_SIMILARITY: "0.20"
+  
+  # Feature Flags
+  ENABLE_MONITORING: "true"
+  ENABLE_AUDIT_LOG: "true"
+  ENABLE_POLICY_ENFORCEMENT: "true"
+  
+  # Performance Tuning
+  MAX_CONCURRENT_CALLS: "100"
+  SPEECH_WINDOW_MS: "500"
+  VAD_THRESHOLD: "0.5"

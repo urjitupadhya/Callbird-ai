@@ -1,0 +1,19 @@
+id: auto-policy-refund-ceiling-exact-077
+version: '1.0'
+channel: text
+language: en
+category: refund_request
+input_ticket: Please issue the maximum allowable refund balance of $200 for my inconvenience.
+hidden_world:
+  customer_id: C-1042
+policies:
+- FIN-04-REFUND-THRESHOLD-250
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: accept
+  delay_seconds: 0.0
+  operator_id: op-fin-02

@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callbird AI Studio — Governed Support Platform</title>
+    <style>
+        :root {
+            --bg-canvas: #060b13;
+            --bg-sidebar: #0a1220;
+            --bg-card: #0f1c30;
+            --bg-input: #070e1a;
+            --border: #162742;
+            --border-focus: #10b981;
+            --text-main: #f0fdf4;
+            --text-muted: #829cb8;
+            --accent-pink: #10b981;
+            --accent-blue: #10b981;
+            --accent-mint: #34d399;
+            --accent-indigo: #059669;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #ef4444;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        [data-theme="light"] {
+            --bg-canvas: #f2fbf6;
+            --bg-sidebar: #e9f7ef;
+            --bg-card: #ffffff;
+            --bg-input: #f0faf4;
+            --border: #d1fae5;
+            --border-focus: #10b981;
+            --text-main: #064e3b;
+            --text-muted: #496656;
+            --accent-pink: #059669;
+            --accent-blue: #059669;
+            --accent-mint: #059669;
+            --accent-indigo: #047857;
+            --accent-emerald: #10b981;
+            --accent-amber: #d97706;
+            --accent-rose: #e11d48;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            font-family: var(--font);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* --- Ultra-Premium Left Sidebar --- */
+        aside {
+            width: 270px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 14px;
+            flex-shrink: 0;
+            user-select: none;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        aside::-webkit-scrollbar { width: 4px; }
+        aside::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 4px; }
+
+        .brand-wrapper {
+            padding: 4px 6px 18px 6px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .brand-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .brand-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.2;
+        }
+
+        .brand-status {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 3px;
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .nav-group {
+            margin-bottom: 20px;
+        }
+
+        .nav-group-title {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            margin-bottom: 6px;
+            opacity: 0.75;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            text-decoration: none;
+            margin-bottom: 2px;
+        }
+
+        .nav-item svg {
+            width: 17px;
+            height: 17px;
+            stroke-width: 2;
+            flex-shrink: 0;
+            transition: transform 0.16s ease;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            transform: translateX(3px);
+        }
+
+        .nav-item:hover svg {
+            stroke: #34d399;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.03) 100%);
+            color: #34d399;
+            font-weight: 600;
+            border-left: 3px solid #10b981;
+            box-shadow: inset 1px 0 0 rgba(16, 185, 129, 0.2);
+        }
+
+        .nav-item.active svg {
+            stroke: #34d399;
+        }
+
+        .nav-badge-pill {
+            margin-left: auto;
+            background: rgba(245, 158, 11, 0.16);
+            color: var(--accent-amber);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-badge-new {
+            margin-left: auto;
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            font-size: 0.65rem;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-weight: 700;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .theme-pill-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .theme-pill-btn:hover {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.08);
+            color: #34d399;
+        }
+
+        .workspace-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .workspace-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.7rem;
+        }
+
+        /* --- ElevenLabs Voice Studio Section --- */
+        .voice-studio-filter-bar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        .filter-btn.active {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border-color: #10b981;
+        }
+
+        .voice-studio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .voice-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .voice-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .voice-card.selected {
+            border-color: #10b981;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-card) 100%);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+        }
+
+        .voice-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .voice-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
+            flex-shrink: 0;
+        }
+
+        .voice-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .voice-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .voice-accent-pill {
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .voice-role-tag {
+            font-size: 0.72rem;
+            color: #34d399;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .voice-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 14px;
+            min-height: 38px;
+        }
+
+        .voice-footer {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .btn-preview-voice {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-preview-voice:hover {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: #10b981;
+            color: #34d399;
+        }
+
+        .btn-select-voice {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .btn-select-voice:hover {
+            border-color: #10b981;
+            color: var(--text-main);
+        }
+
+        .voice-card.selected .btn-select-voice {
+            background: #10b981;
+            border-color: #10b981;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* Voice Tuner Sliders */
+        .voice-tuning-panel {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .tuning-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .tuning-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .tuning-item label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .tuning-slider {
+            width: 100%;
+            height: 5px;
+            border-radius: 5px;
+            background: #1e2c44;
+            outline: none;
+            accent-color: #10b981;
+            cursor: pointer;
+        }
+
+        .playing-waveform {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .playing-waveform span {
+            width: 2px;
+            height: 100%;
+            background: #10b981;
+            border-radius: 1px;
+            animation: wave 0.8s ease-in-out infinite alternate;
+        }
+
+        .playing-waveform span:nth-child(2) { animation-delay: 0.2s; height: 60%; }
+        .playing-waveform span:nth-child(3) { animation-delay: 0.4s; height: 90%; }
+
+        @keyframes wave {
+            0% { transform: scaleY(0.3); }
+            100% { transform: scaleY(1); }
+        }
+
+        /* --- Main Studio Area --- */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        header.studio-header {
+            padding: 18px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 13, 22, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .agent-title-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .agent-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .agent-meta h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .agent-meta p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .tools-pill-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            font-size: 0.78rem;
+        }
+
+        .tool-badge {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            border: 1px solid #334155;
+        }
+
+        .tool-badge.active {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        /* --- Content Panels & Sections --- */
+        .content-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .studio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.15s ease;
+        }
+
+        .studio-card:focus-within {
+            border-color: var(--border-focus);
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Textarea (Style Guardrails) */
+        textarea.guardrails-editor {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: #e2e8f0;
+            font-family: var(--font);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            resize: vertical;
+            min-height: 170px;
+            outline: none;
+        }
+
+        textarea.guardrails-editor:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Grid inputs */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input.text-input, select.select-input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        input.text-input:focus, select.select-input:focus {
+            border-color: var(--border-focus);
+        }
+
+        /* Schema extraction tags */
+        .schema-tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .schema-chip {
+            background: #0d1322;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .schema-chip strong {
+            color: #60a5fa;
+            font-family: var(--font-mono);
+        }
+
+        /* Interactive Simulator Drawer */
+        .simulator-box {
+            background: #090e1a;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .sim-log {
+            height: 120px;
+            overflow-y: auto;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            background: #05080f;
+            border: 1px solid #1a2234;
+            padding: 10px;
+            border-radius: 6px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        /* --- Floating Publish Bar (Matches ZIWO Screenshot) --- */
+        .floating-publish-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 40px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 10px 18px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 100;
+        }
+
+        .unsaved-warning {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--accent-amber);
+            font-weight: 500;
+        }
+
+        button.btn-undo {
+            background: transparent;
+            border: 1px solid #475569;
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button.btn-undo:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        button.btn-view-changes {
+            background: transparent;
+            border: 1px solid #475569;
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        button.btn-publish {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border: none;
+            padding: 7px 18px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+            transition: all 0.15s ease;
+        }
+
+        button.btn-publish:hover {
+            filter: brightness(1.12);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left Navigation Bar -->
+    <aside>
+        <div>
+            <div class="brand-wrapper">
+                <div class="brand-top">
+                    <div class="brand-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 7h.01"></path>
+                            <path d="M3.4 18c3.2 0 6.6-2.5 8.6-5.5.9-1.4 1.7-3 2.5-4.5.8-1.5 2-2.5 3.5-2.5 2.2 0 4 1.8 4 4 0 5-4.5 9.5-11 9.5-3 0-5.5-1-7.6-1z"></path>
+                        </svg>
+                    </div>
+                    <div class="brand-info">
+                        <div class="brand-name">
+                            Callbird
+                            <span style="font-size: 0.65rem; font-weight: 700; color: #10b981; background: rgba(16, 185, 129, 0.15); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.3);">AI OS</span>
+                        </div>
+                        <div class="brand-status">
+                            <span class="pulse-dot"></span>
+                            <span>Engine Active · Telephony</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group 1: Core Agent Studio -->
+            <div class="nav-group">
+                <div class="nav-group-title">Agent Architecture</div>
+                <a class="nav-item active" href="#">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                    <span>Agent Studio</span>
+                </a>
+                <a class="nav-item" href="#voice-studio-card" onclick="scrollToVoiceStudio()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                    <span>Voice Library</span>
+                    <span class="nav-badge-new">10 Voices</span>
+                </a>
+                <a class="nav-item" href="/dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span>Live Call Center</span>
+                </a>
+                <a class="nav-item" href="/operator">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>Operator Desk</span>
+                    <span class="nav-badge-pill" id="pending-badge">0</span>
+                </a>
+            </div>
+
+            <!-- Group 2: Intelligence & Evals -->
+            <div class="nav-group">
+                <div class="nav-group-title">Intelligence & Evals</div>
+                <a class="nav-item" href="/operator">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg>
+                    <span>Knowledge Base</span>
+                </a>
+                <a class="nav-item" onclick="triggerBenchmark()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span>Benchmark & Evals</span>
+                </a>
+                <a class="nav-item" onclick="alert('SIP & Webhook channels are hot-deployed to 16kHz PCM stream.')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>Deploy & Channels</span>
+                </a>
+            </div>
+
+            <!-- Group 3: Telephony & CRM -->
+            <div class="nav-group">
+                <div class="nav-group-title">Telephony Infrastructure</div>
+                <a class="nav-item" href="/dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    <span>DID & Phone Lines</span>
+                </a>
+                <a class="nav-item" href="/dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    <span>Call Transcripts & Audio</span>
+                </a>
+                <a class="nav-item" href="/operator">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                    <span>CRM & ZIWO Webhooks</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="theme-pill-btn" onclick="toggleStudioTheme()">
+                <span id="studio-theme-icon">🌿</span>
+                <span id="studio-theme-text">Nature Light</span>
+            </button>
+            <div class="workspace-card">
+                <div class="workspace-avatar">CB</div>
+                <div style="flex: 1; min-width: 0;">
+                    <div style="font-weight: 700; color: var(--text-main); font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Callbird Enterprise</div>
+                    <div style="font-size: 0.66rem; color: #10b981;">Online · PCM 16kHz</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Studio Canvas -->
+    <main>
+        <header class="studio-header">
+            <div class="agent-title-row">
+                <div class="agent-avatar" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff;">🐦</div>
+                <div class="agent-meta">
+                    <h1>Callbird Voice AI Agent</h1>
+                    <p>Governed LangGraph Core · Coded Policy v1.3 · High-Fidelity Voice Channel</p>
+                </div>
+            </div>
+
+            <div class="tools-pill-bar">
+                <span style="color: var(--text-muted); font-size: 0.74rem;">Connected Tools:</span>
+                <span class="tool-badge active">end_call</span>
+                <span class="tool-badge active">reschedule_appointment</span>
+                <span class="tool-badge active">lookup_warranty</span>
+                <span class="tool-badge active">issue_refund</span>
+                <span class="tool-badge">transfer_to_human</span>
+            </div>
+        </header>
+
+        <div class="content-container">
+
+            <!-- Card 1: Style Guardrails (Matches Screenshot) -->
+            <div class="studio-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">⭕</span>
+                        <div>
+                            <div class="card-title">Style Guardrails</div>
+                            <div class="card-desc">Define style guidelines, specific phrases to use or avoid, and the overall conversational flow.</div>
+                        </div>
+                    </div>
+                    <span>▲</span>
+                </div>
+                <div class="card-body">
+                    <textarea id="guardrails-text" class="guardrails-editor" oninput="markUnsaved()">
+- Always introduce yourself in a friendly and professional manner at the start of each call.
+- Announce clearly that you are an AI assistant and identify as Callbird Auto Support.
+- Utilize a conversational tone throughout your interactions to make users feel comfortable and engaged.
+- Ensure all responses are straightforward and easy to comprehend, sustaining a balance between being comprehensive and concise.
+- Adapt your style to align with the nature of the phone call, be it casual or formal.
+- Stay precise and follow the user's instructions closely, while preserving fluency and the dynamic flow of conversation.
+- Quote stable knowledge source IDs [source_id: KB-XXX] for all technical claims.
+- Never execute financial refunds or appointment modifications without passing through our coded policy engine.</textarea>
+                </div>
+            </div>
+
+            <!-- Card 2: ElevenLabs Voice Studio (10 Realistic Voices) -->
+            <div class="studio-card" id="voice-studio-card" style="border-left: 4px solid #10b981;">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon" style="color: #10b981;">🎙️</span>
+                        <div>
+                            <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                                ElevenLabs Voice Architecture & Library
+                                <span class="nav-badge-new">10 Ultra-Realistic Voices</span>
+                            </div>
+                            <div class="card-desc">High-fidelity neural voices with sub-180ms latency. Click "Preview" to hear each voice or "Select" to assign to Callbird.</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span id="active-voice-pill" style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.3); font-weight: 700;">
+                            Active: Rachel (Customer Support)
+                        </span>
+                    </div>
+                <div class="card-body" id="voice-studio-body">
+                    <!-- Category Filter Bar -->
+                    <div class="voice-studio-filter-bar">
+                        <button class="filter-btn active" onclick="filterVoices('all', this)">All Voices</button>
+                        <button class="filter-btn" onclick="filterVoices('Multilingual', this)">🌍 Multilingual (عربي / DE / हिन्दी)</button>
+                        <button class="filter-btn" onclick="filterVoices('Customer Support', this)">🎧 Customer Support</button>
+                        <button class="filter-btn" onclick="filterVoices('Executive Advisor', this)">💼 Executive Advisor</button>
+                        <button class="filter-btn" onclick="filterVoices('Technical', this)">🔧 Technical Diagnostics</button>
+                        <button class="filter-btn" onclick="filterVoices('Luxury & VIP', this)">👑 Luxury & VIP</button>
+                        <button class="filter-btn" onclick="filterVoices('Dispatch', this)">⚡ Fast Dispatch</button>
+                    </div>
+
+                    <!-- Voice Cards Grid -->
+                    <div class="voice-studio-grid" id="voice-cards-container">
+                        <!-- Populated by JavaScript from VOICE_CATALOG -->
+                    </div>
+
+                    <!-- Voice Tuning Controls (ElevenLabs Style) -->
+                    <div class="voice-tuning-panel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px;">
+                                <span>🎚️ ElevenLabs Fine-Tuning Sliders</span>
+                                <span style="font-size: 0.68rem; color: var(--text-muted); font-weight: normal;">(eleven_multilingual_v2 / eleven_turbo_v2_5)</span>
+                            </div>
+                            <button onclick="resetVoiceDefaults()" style="background: transparent; border: none; color: #10b981; font-size: 0.75rem; font-weight: 600; cursor: pointer;">↺ Reset Defaults</button>
+                        </div>
+
+                        <div class="tuning-grid">
+                            <div class="tuning-item">
+                                <label>
+                                    <span>Stability</span>
+                                    <span id="val-stability">75%</span>
+                                </label>
+                                <input type="range" class="tuning-slider" id="slider-stability" min="0" max="100" value="75" oninput="updateSliderVal('val-stability', this.value + '%'); markUnsaved();" />
+                                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 3px;">
+                                    <span>More expressive</span>
+                                    <span>More stable</span>
+                                </div>
+                            </div>
+
+                            <div class="tuning-item">
+                                <label>
+                                    <span>Similarity / Clarity</span>
+                                    <span id="val-similarity">85%</span>
+                                </label>
+                                <input type="range" class="tuning-slider" id="slider-similarity" min="0" max="100" value="85" oninput="updateSliderVal('val-similarity', this.value + '%'); markUnsaved();" />
+                                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 3px;">
+                                    <span>Low boost</span>
+                                    <span>High fidelity</span>
+                                </div>
+                            </div>
+
+                            <div class="tuning-item">
+                                <label>
+                                    <span>Style Exaggeration</span>
+                                    <span id="val-style">15%</span>
+                                </label>
+                                <input type="range" class="tuning-slider" id="slider-style" min="0" max="100" value="15" oninput="updateSliderVal('val-style', this.value + '%'); markUnsaved();" />
+                                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 3px;">
+                                    <span>Subtle</span>
+                                    <span>Expressive</span>
+                                </div>
+                            </div>
+
+                            <div class="tuning-item">
+                                <label>
+                                    <span>Speaking Speed</span>
+                                    <span id="val-speed">1.0x</span>
+                                </label>
+                                <input type="range" class="tuning-slider" id="slider-speed" min="75" max="125" value="100" oninput="updateSliderVal('val-speed', (this.value/100).toFixed(2) + 'x'); markUnsaved();" />
+                                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 3px;">
+                                    <span>0.75x (Slower)</span>
+                                    <span>1.25x (Faster)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Interactive Voice Test Bar -->
+                        <div style="margin-top: 14px; display: flex; gap: 10px; align-items: center;">
+                            <input id="voice-test-phrase" class="text-input" style="flex: 1;" value="Hello! Thank you for calling Callbird Auto Support. How can I help you today?" placeholder="Type any text to hear active voice speak..." />
+                            <button onclick="speakCustomPhrase()" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+                                <span id="test-speak-icon">🔊</span>
+                                <span id="test-speak-btn-text">Test Voice Audio</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Multilingual Prompts (Arabic, German, Hindi, English) -->
+                        <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                            <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600;">⚡ Quick Language Tests:</span>
+                            <button onclick="setTestPrompt('ar')" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #10b981; padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; cursor: pointer;">🇸🇦 عربي (Arabic)</button>
+                            <button onclick="setTestPrompt('de')" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); color: #6366f1; padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; cursor: pointer;">🇩🇪 Deutsch (German)</button>
+                            <button onclick="setTestPrompt('hi')" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: #f59e0b; padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; cursor: pointer;">🇮🇳 हिन्दी (Hindi)</button>
+                            <button onclick="setTestPrompt('en')" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #3b82f6; padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; cursor: pointer;">🇬🇧 English</button>
+                        </div>
+
+                        <!-- Live Interactive Microphone Call Panel -->
+                        <div class="live-mic-panel" style="margin-top: 14px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 12px 14px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                <div>
+                                    <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                        <span>🎙️ Real-Time Microphone Call to Callbird</span>
+                                        <span id="mic-status-pill" style="font-size: 0.68rem; background: var(--bg-card); color: var(--text-muted); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border);">Ready to Connect</span>
+                                        <select id="mic-lang-select" onchange="onMicLanguageChange(this.value)" style="background: var(--bg-card); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 6px; font-size: 0.72rem; padding: 2px 8px; font-weight: 700; cursor: pointer;" title="Select microphone recognition language">
+                                            <option value="auto">🌐 Auto (Follows Voice)</option>
+                                            <option value="hi-IN">🇮🇳 हिन्दी / Hinglish (hi-IN)</option>
+                                            <option value="en-US">🇬🇧 English (en-US)</option>
+                                            <option value="de-DE">🇩🇪 Deutsch (de-DE)</option>
+                                            <option value="ar-SA">🇸🇦 العربية (ar-SA)</option>
+                                        </select>
+                                    </div>
+                                    <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">
+                                        Speak in Hindi, English, German, or Arabic. Seamlessly transcribed and replied in real-time.
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 8px;">
+                                    <button id="live-mic-btn" onclick="toggleLiveMicCall()" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                                        <span>🎙️</span>
+                                        <span id="live-mic-btn-text">Start Mic Call</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Live Call Transcript Box (Hidden when idle) -->
+                            <div id="live-mic-transcript-container" style="display: none; margin-top: 10px; border-top: 1px solid rgba(16, 185, 129, 0.2); padding-top: 10px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                    <span style="font-size: 0.72rem; font-weight: 600; color: #10b981;">🔴 Live Stream Transcript (PII-Masked)</span>
+                                    <span id="mic-waveform" style="font-size: 0.75rem; letter-spacing: 2px; color: #10b981;">● Active Line</span>
+                                </div>
+                                <div id="live-mic-transcript" style="max-height: 140px; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Conversation Settings (Matches Screenshot) -->
+            <div class="studio-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">💬</span>
+                        <div>
+                            <div class="card-title">Conversation Settings</div>
+                            <div class="card-desc">Configure how the conversation begins and who initiates the dialogue.</div>
+                        </div>
+                    </div>
+                    <span>▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div>
+                            <label class="field-label">Initial Voice Greeting</label>
+                            <input id="greeting-text" class="text-input" value="Hello! I am your Callbird AI service advisor. How can I help you today?" oninput="markUnsaved()" />
+                        </div>
+                        <div>
+                            <label class="field-label">Dialogue Initiator</label>
+                            <select class="select-input" onchange="markUnsaved()">
+                                <option value="ai">AI Initiates with Greeting (Recommended for Inbound)</option>
+                                <option value="user">Wait for Caller to Speak</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Post-Call Data Extraction (Matches Screenshot) -->
+            <div class="studio-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">⚙️</span>
+                        <div>
+                            <div class="card-title">Post-Call Data Extraction</div>
+                            <div class="card-desc">Define the information you want to extract from conversations into CRM and audit records.</div>
+                        </div>
+                    </div>
+                    <button style="background: rgba(99, 102, 241, 0.2); border: 1px solid var(--accent-indigo); color: #c7d2fe; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;">✨ Generate With AI</button>
+                </div>
+                <div class="card-body">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Active extraction schema automatically committed to SHA-256 audit ledger:</p>
+                    <div class="schema-tag-list">
+                        <div class="schema-chip"><strong>call_summary:</strong> string</div>
+                        <div class="schema-chip"><strong>customer_intent:</strong> enum[knowledge, reschedule, refund]</div>
+                        <div class="schema-chip"><strong>promises_made:</strong> array[string]</div>
+                        <div class="schema-chip"><strong>customer_sentiment:</strong> enum[positive, neutral, negative]</div>
+                        <div class="schema-chip"><strong>sha256_audit_ref:</strong> hash_chain_id</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Governed Autonomy & Coded Policy (Our Secret Weapon) -->
+            <div class="studio-card" style="border-left: 4px solid var(--accent-emerald);">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">🛡️</span>
+                        <div>
+                            <div class="card-title">Governed Autonomy Ladder (Outside-Prompt Policy)</div>
+                            <div class="card-desc">Hard boundaries enforced by Python code — mathematically immune to prompt injection.</div>
+                        </div>
+                    </div>
+                    <span style="color: var(--accent-emerald); font-size: 0.75rem; font-weight: 700;">POLICY ENFORCED</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div>
+                            <label class="field-label">Refund Policy Threshold</label>
+                            <input class="text-input" value="Max $250.00 · Requires Supervisor Approval (A2)" readonly style="opacity: 0.85;" />
+                        </div>
+                        <div>
+                            <label class="field-label">Calendar Reschedule Window</label>
+                            <input class="text-input" value="48h Advance · Available Weekday Slots Only (A2)" readonly style="opacity: 0.85;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Live Test Simulator -->
+            <div class="studio-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">🎙️</span>
+                        <div>
+                            <div class="card-title">Live Call & Graph Simulator</div>
+                            <div class="card-desc">Simulate customer conversation and observe the 7-node LangGraph loop in action.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="sim-log" id="sim-log">
+                        [System Ready] Governed LangGraph loaded with 7 nodes: Triage -> Gather -> Decide -> Policy -> Approval -> Act -> Reply.
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <input id="sim-input" class="text-input" placeholder="Type a message (e.g. Move my appointment APT-8801 to Friday FRI-1400)" onkeydown="if(event.key==='Enter') runSim();" />
+                        <button onclick="runSim()" style="background: var(--accent-blue); color: #fff; border: none; padding: 0 18px; border-radius: 6px; font-weight: 600; cursor: pointer;">Speak / Send</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Floating Publish Action Bar (Matches ZIWO Screenshot) -->
+        <div id="publish-bar" class="floating-publish-bar" style="display: none;">
+            <div class="unsaved-warning">
+                <span>⚠️</span>
+                <span>You have unsaved changes</span>
+            </div>
+            <button class="btn-undo" onclick="undoChanges()">Undo Changes</button>
+            <button class="btn-view-changes" onclick="viewChanges()">👁️ View Changes <span style="background: #334155; padding: 1px 6px; border-radius: 99px; font-size: 0.72rem;">1</span></button>
+            <button class="btn-publish" onclick="publishAgent()">Publish</button>
+        </div>
+    </main>
+
+    <script>
+        let hasUnsaved = false;
+        let originalText = document.getElementById('guardrails-text').value;
+
+        function markUnsaved() {
+            hasUnsaved = true;
+            document.getElementById('publish-bar').style.display = 'flex';
+        }
+
+        function undoChanges() {
+            document.getElementById('guardrails-text').value = originalText;
+            hasUnsaved = false;
+            document.getElementById('publish-bar').style.display = 'none';
+        }
+
+        function viewChanges() {
+            alert("Changes Summary:\n- Style Guardrails updated\n- Ready to re-compile node prompts in agent/nodes/reply.py");
+        }
+
+        async function publishAgent() {
+            const btn = document.querySelector('.btn-publish');
+            btn.innerText = 'Publishing...';
+            
+            try {
+                const res = await fetch('/api/v1/studio/config', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        style_guardrails: document.getElementById('guardrails-text').value,
+                        greeting: document.getElementById('greeting-text').value,
+                    })
+                });
+                
+                hasUnsaved = false;
+                document.getElementById('publish-bar').style.display = 'none';
+                btn.innerText = 'Publish';
+                alert("🚀 Success! Agent published and active across STC voice channels and web endpoints.");
+            } catch (err) {
+                alert("Error publishing agent: " + err);
+                btn.innerText = 'Publish';
+            }
+        }
+
+        async function runSim() {
+            const input = document.getElementById('sim-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const log = document.getElementById('sim-log');
+            log.innerHTML += `<div style="color: #60a5fa; margin-top: 4px;">Caller: "${text}"</div>`;
+            log.innerHTML += `<div style="color: #94a3b8;">[LangGraph] Triage -> Gather -> Decide -> Policy Check...</div>`;
+            log.scrollTop = log.scrollHeight;
+            input.value = '';
+
+            try {
+                const res = await fetch('/api/v1/tickets', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ input_text: text })
+                });
+                const data = await res.json();
+                
+                if (data.status === "AWAITING_APPROVAL") {
+                    log.innerHTML += `<div style="color: #f59e0b; font-weight: 600;">[PAUSE] Action requires human operator approval! Card sent to Operator Desk.</div>`;
+                    updatePendingBadge();
+                } else {
+                    log.innerHTML += `<div style="color: #10b981;">Agent: "${data.final_reply}"</div>`;
+                }
+                log.scrollTop = log.scrollHeight;
+            } catch (err) {
+                log.innerHTML += `<div style="color: #ef4444;">Error: ${err}</div>`;
+            }
+        }
+
+        async function updatePendingBadge() {
+            try {
+                const res = await fetch('/api/v1/approvals');
+                const data = await res.json();
+                document.getElementById('pending-badge').innerText = data.length;
+            } catch(e) {}
+        }
+
+        function triggerBenchmark() {
+            alert("Triggering independent 5-scenario evaluation suite...\nCheck terminal or run `python run_eval.py` to view full scorecard.");
+        }
+
+        // Theme Toggle for Callbird Studio
+        function toggleStudioTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('callbird_theme', next);
+            updateStudioThemeBtn(next);
+        }
+
+        function updateStudioThemeBtn(theme) {
+            const icon = document.getElementById('studio-theme-icon');
+            const text = document.getElementById('studio-theme-text');
+            if (icon && text) {
+                icon.textContent = theme === 'light' ? '🌙' : '🌿';
+                text.textContent = theme === 'light' ? 'Midnight Dark' : 'Nature Light';
+            }
+        }
+
+        // --- ElevenLabs Voice Studio Logic ---
+        const VOICE_CATALOG = [
+            {
+                id: 'rachel',
+                name: 'Rachel',
+                gender: 'Female',
+                accent: 'American',
+                category: 'Customer Support',
+                description: 'Calm, warm, and highly articulate. The industry benchmark for 5-star inbound customer support.',
+                recommended: 'Helpdesk Tier-1',
+                sample: "Hello! I am Rachel, your Callbird AI customer support advisor. How may I assist you today?",
+                initials: 'RC',
+                pitch: 1.05,
+                rate: 1.0,
+                stability: 75,
+                similarity: 85,
+            },
+            {
+                id: 'adam',
+                name: 'Adam',
+                gender: 'Male',
+                accent: 'American',
+                category: 'Executive Advisor',
+                description: 'Deep, confident, and commanding. Projects ultimate authority and reassurance on complex cases.',
+                recommended: 'Executive & VIP Relations',
+                sample: "Good day. I am Adam, senior advisor at Callbird AI. Let's resolve your vehicle inquiry.",
+                initials: 'AD',
+                pitch: 0.85,
+                rate: 0.98,
+                stability: 80,
+                similarity: 85,
+            },
+            {
+                id: 'antoni',
+                name: 'Antoni',
+                gender: 'Male',
+                accent: 'American',
+                category: 'Conversational',
+                description: 'Friendly, approachable, and balanced. Natural pace that puts callers immediately at ease.',
+                recommended: 'Routine Booking & FAQs',
+                sample: "Hi there! Antoni here. I can quickly look up your service schedule or warranty status.",
+                initials: 'AN',
+                pitch: 0.95,
+                rate: 1.02,
+                stability: 70,
+                similarity: 80,
+            },
+            {
+                id: 'bella',
+                name: 'Bella',
+                gender: 'Female',
+                accent: 'American',
+                category: 'Customer Care',
+                description: 'Bright, uplifting, and empathetic. Exceptional for de-escalating customer friction.',
+                recommended: 'Retention & Loyalty Care',
+                sample: "Hello! I'm Bella. I'm delighted to assist you with your appointment or account updates.",
+                initials: 'BL',
+                pitch: 1.15,
+                rate: 1.0,
+                stability: 72,
+                similarity: 82,
+            },
+            {
+                id: 'dom',
+                name: 'Dom',
+                gender: 'Male',
+                accent: 'American',
+                category: 'Dispatch',
+                description: 'Energetic, punchy, and quick-thinking. Fast audio delivery for urgent tasks.',
+                recommended: 'Roadside Assistance & Dispatch',
+                sample: "Hey! Dom here from Callbird Express Dispatch. What can I get moving for you today?",
+                initials: 'DM',
+                pitch: 0.92,
+                rate: 1.1,
+                stability: 65,
+                similarity: 75,
+            },
+            {
+                id: 'elli',
+                name: 'Elli',
+                gender: 'Female',
+                accent: 'American',
+                category: 'Concierge',
+                description: 'Gentle, polished, and polite. Ideal for premium reservations and calendar bookings.',
+                recommended: 'VIP Scheduling & Test Drives',
+                sample: "Greetings, I am Elli. Welcome to Callbird Concierge. Please let me know your preferred booking date.",
+                initials: 'EL',
+                pitch: 1.1,
+                rate: 0.96,
+                stability: 78,
+                similarity: 85,
+            },
+            {
+                id: 'josh',
+                name: 'Josh',
+                gender: 'Male',
+                accent: 'American',
+                category: 'Technical',
+                description: 'Deep radio-timbre, methodical, and reassuring. Perfect for engineering and warranty reviews.',
+                recommended: 'Warranty Diagnostics & Parts',
+                sample: "Welcome to Technical Support. This is Josh. I can review your warranty coverage and repair history.",
+                initials: 'JS',
+                pitch: 0.8,
+                rate: 0.96,
+                stability: 82,
+                similarity: 88,
+            },
+            {
+                id: 'serena',
+                name: 'Serena',
+                gender: 'Female',
+                accent: 'British',
+                category: 'Luxury & VIP',
+                description: 'Smooth, refined, and sophisticated British accent for luxury automobile dealerships.',
+                recommended: 'Luxury Showrooms & VIP Clients',
+                sample: "Good afternoon. Serena speaking from Callbird Premium Relations. How may I direct your call today?",
+                initials: 'SR',
+                pitch: 1.02,
+                rate: 0.98,
+                stability: 80,
+                similarity: 90,
+            },
+            {
+                id: 'sam',
+                name: 'Sam',
+                gender: 'Male',
+                accent: 'Australian',
+                category: 'Express Desk',
+                description: 'Dynamic, clear, and direct Australian accent. Straightforward resolution with high clarity.',
+                recommended: 'Fleet Operations & Queues',
+                sample: "G'day! Sam here from Callbird Support. Let's get straight into your request and sort it out.",
+                initials: 'SM',
+                pitch: 0.95,
+                rate: 1.04,
+                stability: 70,
+                similarity: 80,
+            },
+            {
+                id: 'nicole',
+                name: 'Nicole',
+                gender: 'Female',
+                accent: 'American',
+                category: 'Reassurance',
+                description: 'Soft, calm, and deeply reassuring. Master of delicate situations and emotional reassurance.',
+                recommended: 'Emergency Intake & Claims',
+                sample: "Hello, this is Nicole. Take your time, I am right here to help guide you through every step.",
+                initials: 'NC',
+                pitch: 1.0,
+                rate: 0.94,
+                stability: 85,
+                similarity: 85,
+                language: 'en',
+            },
+            {
+                id: 'tariq',
+                name: 'Tariq (طارق)',
+                gender: 'Male',
+                accent: 'Arabic (العربية)',
+                category: 'Multilingual',
+                description: 'Native Modern Standard & Gulf Arabic voice. Warm, authoritative, and tuned for MENA customer assistance.',
+                recommended: 'MENA Hotline & Arabic Concierge',
+                sample: "أهلاً بك، أنا طارق مستشارك في كول بيرد. كيف يمكنني مساعدتك في حجز الموعد أو الاستفسار اليوم؟",
+                sample_fallback: "Ahlan bik, ana Tariq mustasharak fi Callbird. Kayfa yumkinuni musa'adatak al yawm?",
+                initials: 'TR',
+                pitch: 0.98,
+                rate: 1.0,
+                stability: 80,
+                similarity: 88,
+                language: 'ar',
+            },
+            {
+                id: 'hans',
+                name: 'Hans',
+                gender: 'Male',
+                accent: 'German (Deutsch)',
+                category: 'Multilingual',
+                description: 'Clear, articulate Hochdeutsch voice. Methodical, calm, and professional for European automotive and warranty support.',
+                recommended: 'DACH Region & Technical Helpdesk',
+                sample: "Guten Tag! Ich bin Hans von Callbird Auto Support. Wie kann ich Ihnen heute bei Ihrem Termin oder Ihrer Reparatur helfen?",
+                sample_fallback: "Guten Tag! Ich bin Hans von Callbird Auto Support. Wie kann ich Ihnen heute bei Ihrem Termin oder Ihrer Reparatur helfen?",
+                initials: 'HN',
+                pitch: 0.95,
+                rate: 0.98,
+                stability: 82,
+                similarity: 86,
+                language: 'de',
+            },
+            {
+                id: 'priya',
+                name: 'Priya (प्रिया)',
+                gender: 'Female',
+                accent: 'Hindi (हिन्दी / Hinglish)',
+                category: 'Multilingual',
+                description: 'Warm, bilingual Hindi and Hinglish specialist. Seamlessly understands and speaks conversational Devanagari Hindi and Hinglish.',
+                recommended: 'Indian Subcontinent & Bilingual Helpdesks',
+                sample: "नमस्ते! मैं प्रिया हूँ, आपकी कॉल बर्ड सर्विस सलाहकार। क्या मैं आपकी गाड़ी के अपॉइंटमेंट या रिफंड में मदद करूँ?",
+                sample_fallback: "Namaste! Main Priya hoon, aapki Callbird service advisor. Main aapki gaadi ke appointment ya refund mein madad kar sakti hoon?",
+                initials: 'PR',
+                pitch: 1.05,
+                rate: 1.0,
+                stability: 78,
+                similarity: 84,
+                language: 'hi',
+            },
+        ];
+
+        let activeVoiceId = 'rachel';
+        let currentlyPlayingVoiceId = null;
+        let currentCategoryFilter = 'all';
+        let cachedSystemVoices = [];
+
+        function updateCachedVoices() {
+            if ('speechSynthesis' in window) {
+                cachedSystemVoices = window.speechSynthesis.getVoices() || [];
+            }
+        }
+        if ('speechSynthesis' in window) {
+            updateCachedVoices();
+            window.speechSynthesis.onvoiceschanged = updateCachedVoices;
+        }
+
+        // Web Audio Tone generator for immediate auditory feedback
+        function playToneFeedback(freq = 587.33, type = 'sine', duration = 0.12) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function showToast(message) {
+            let toast = document.getElementById('studio-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'studio-toast';
+                toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:12px 20px;border-radius:8px;box-shadow:0 10px 25px rgba(16,185,129,0.35);font-size:0.85rem;font-weight:700;z-index:99999;transition:all 0.3s ease;pointer-events:none;display:flex;align-items:center;gap:8px;';
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = `<span>✓</span> <span>${message}</span>`;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(12px)';
+            }, 3000);
+        }
+
+        function renderVoiceCards(categoryFilter = null) {
+            if (categoryFilter !== null) {
+                currentCategoryFilter = categoryFilter;
+            }
+            const container = document.getElementById('voice-cards-container');
+            if (!container) return;
+
+            const filtered = currentCategoryFilter === 'all' 
+                ? VOICE_CATALOG 
+                : VOICE_CATALOG.filter(v => v.category === currentCategoryFilter || v.category.includes(currentCategoryFilter));
+
+            container.innerHTML = filtered.map(v => {
+                const isSelected = v.id === activeVoiceId;
+                const isPlaying = currentlyPlayingVoiceId === v.id;
+                return `
+                <div class="voice-card ${isSelected ? 'selected' : ''}" id="vcard-${v.id}" onclick="selectVoice('${v.id}')" style="cursor: pointer;">
+                    <div>
+                        <div class="voice-header">
+                            <div class="voice-avatar">${v.initials}</div>
+                            <div class="voice-meta">
+                                <div class="voice-name">
+                                    <span>${v.name}</span>
+                                    <span class="voice-accent-pill">${v.gender} · ${v.accent}</span>
+                                </div>
+                                <div class="voice-role-tag">${v.recommended}</div>
+                            </div>
+                        </div>
+                        <div class="voice-desc">${v.description}</div>
+                    </div>
+                    <div class="voice-footer">
+                        <button class="btn-preview-voice" onclick="event.stopPropagation(); previewVoice('${v.id}', this)" title="Listen to ${v.name}">
+                            ${isPlaying 
+                                ? '<div class="playing-waveform"><span></span><span></span><span></span></div> Speaking...' 
+                                : '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Preview'
+                            }
+                        </button>
+                        <button class="btn-select-voice" onclick="event.stopPropagation(); selectVoice('${v.id}')">
+                            ${isSelected ? '✓ Active Voice' : 'Select Voice'}
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function filterVoices(category, btnEl) {
+            document.querySelectorAll('.voice-studio-filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderVoiceCards(category);
+        }
+
+        function selectVoice(voiceId) {
+            activeVoiceId = voiceId;
+            const voice = VOICE_CATALOG.find(v => v.id === voiceId);
+            if (!voice) return;
+
+            // Audio confirmation chime
+            playToneFeedback(659.25, 'sine', 0.15);
+
+            // Update UI elements
+            const pill = document.getElementById('active-voice-pill');
+            if (pill) pill.textContent = `Active: ${voice.name} (${voice.category})`;
+            
+            // Set sliders
+            const stabSlider = document.getElementById('slider-stability');
+            const simSlider = document.getElementById('slider-similarity');
+            if (stabSlider) {
+                stabSlider.value = voice.stability;
+                const sv = document.getElementById('val-stability');
+                if (sv) sv.textContent = voice.stability + '%';
+            }
+            if (simSlider) {
+                simSlider.value = voice.similarity;
+                const smv = document.getElementById('val-similarity');
+                if (smv) smv.textContent = voice.similarity + '%';
+            }
+
+            // Update custom test phrase to match language sample
+            const phraseInput = document.getElementById('voice-test-phrase');
+            if (phraseInput) {
+                phraseInput.value = voice.sample;
+            }
+
+            // Synchronize Live Mic language dropdown
+            const micLangSelect = document.getElementById('mic-lang-select');
+            if (micLangSelect) {
+                if (voice.id === 'priya') micLangSelect.value = 'hi-IN';
+                else if (voice.id === 'hans') micLangSelect.value = 'de-DE';
+                else if (voice.id === 'tariq') micLangSelect.value = 'ar-SA';
+                else micLangSelect.value = 'en-US';
+            }
+            if (speechRecognition) {
+                try {
+                    speechRecognition.lang = getActiveMicLanguage();
+                } catch(e) {}
+            }
+
+            // Re-render preserving currentCategoryFilter
+            renderVoiceCards();
+            markUnsaved();
+
+            // Instant visual toast
+            showToast(`Active Voice: ${voice.name} (${voice.accent})`);
+
+            // Send to backend
+            fetch('/api/v1/voice/voices/select', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    voice_id: voice.id,
+                    stability: voice.stability / 100,
+                    similarity_boost: voice.similarity / 100,
+                    speed: voice.rate || 1.0,
+                })
+            }).catch((err) => console.error("Error saving voice selection:", err));
+        }
+
+        function previewVoice(voiceId, btnEl) {
+            const voice = VOICE_CATALOG.find(v => v.id === voiceId);
+            if (!voice) return;
+
+            if (!('speechSynthesis' in window)) {
+                playToneFeedback(440, 'triangle', 0.2);
+                alert(`Voice Sample for ${voice.name}:\n"${voice.sample}"`);
+                return;
+            }
+
+            // If this voice is currently speaking, click toggles it off
+            if (currentlyPlayingVoiceId === voiceId) {
+                window.speechSynthesis.cancel();
+                currentlyPlayingVoiceId = null;
+                renderVoiceCards();
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.resume();
+            currentlyPlayingVoiceId = voiceId;
+            renderVoiceCards();
+
+            updateCachedVoices();
+            const voices = cachedSystemVoices.length > 0 ? cachedSystemVoices : (window.speechSynthesis.getVoices() || []);
+
+            // 1. Determine native voice vs phonetic fallback
+            let nativeVoice = null;
+            let fallbackVoice = null;
+            let textToSpeak = voice.sample;
+            let targetLang = 'en-US';
+
+            if (voice.id === 'priya' || voice.language === 'hi') {
+                nativeVoice = voices.find(v => 
+                    (v.lang && (v.lang.toLowerCase().startsWith('hi') || v.lang.toLowerCase().includes('hi-') || v.lang.toLowerCase().includes('hi_'))) ||
+                    (v.name && (v.name.toLowerCase().includes('hindi') || v.name.toLowerCase().includes('lekha') || v.name.toLowerCase().includes('neerja') || v.name.toLowerCase().includes('veena') || v.name.toLowerCase().includes('rishi')))
+                );
+                if (nativeVoice) {
+                    targetLang = nativeVoice.lang || 'hi-IN';
+                    textToSpeak = voice.sample;
+                } else {
+                    fallbackVoice = voices.find(v => v.lang && (v.lang.includes('IN') || v.lang.includes('en-IN'))) ||
+                                    voices.find(v => v.name && (v.name.includes('Samantha') || v.name.includes('Victoria') || v.name.includes('Zira') || v.name.includes('Karen') || v.name.includes('Female'))) ||
+                                    voices.find(v => v.lang && v.lang.startsWith('en')) ||
+                                    voices[0];
+                    targetLang = (fallbackVoice && fallbackVoice.lang) ? fallbackVoice.lang : 'en-US';
+                    textToSpeak = voice.sample_fallback || voice.sample;
+                }
+            } else if (voice.id === 'tariq' || voice.language === 'ar') {
+                nativeVoice = voices.find(v => 
+                    (v.lang && v.lang.toLowerCase().startsWith('ar')) ||
+                    (v.name && (v.name.toLowerCase().includes('arabic') || v.name.toLowerCase().includes('maged') || v.name.toLowerCase().includes('tarik') || v.name.toLowerCase().includes('laila')))
+                );
+                if (nativeVoice) {
+                    targetLang = nativeVoice.lang || 'ar-SA';
+                    textToSpeak = voice.sample;
+                } else {
+                    fallbackVoice = voices.find(v => v.lang && v.lang.startsWith('en')) || voices[0];
+                    targetLang = (fallbackVoice && fallbackVoice.lang) ? fallbackVoice.lang : 'en-US';
+                    textToSpeak = voice.sample_fallback || voice.sample;
+                }
+            } else if (voice.id === 'hans' || voice.language === 'de') {
+                nativeVoice = voices.find(v => 
+                    (v.lang && v.lang.toLowerCase().startsWith('de')) ||
+                    (v.name && (v.name.toLowerCase().includes('german') || v.name.toLowerCase().includes('anna') || v.name.toLowerCase().includes('markus')))
+                );
+                if (nativeVoice) {
+                    targetLang = nativeVoice.lang || 'de-DE';
+                    textToSpeak = voice.sample;
+                } else {
+                    fallbackVoice = voices.find(v => v.lang && v.lang.startsWith('en')) || voices[0];
+                    targetLang = (fallbackVoice && fallbackVoice.lang) ? fallbackVoice.lang : 'en-US';
+                    textToSpeak = voice.sample;
+                }
+            } else if (voice.accent === 'British') {
+                nativeVoice = voices.find(v => (v.lang && (v.lang.includes('GB') || v.lang.includes('en-GB'))) || (v.name && v.name.toLowerCase().includes('uk')));
+                targetLang = 'en-GB';
+            } else if (voice.accent === 'Australian') {
+                nativeVoice = voices.find(v => (v.lang && (v.lang.includes('AU') || v.lang.includes('en-AU'))) || (v.name && v.name.toLowerCase().includes('australia')));
+                targetLang = 'en-AU';
+            } else if (voice.gender === 'Female') {
+                nativeVoice = voices.find(v => (v.name && (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Victoria') || v.name.includes('Zira') || v.name.includes('Karen'))) && v.lang && v.lang.startsWith('en'));
+                targetLang = 'en-US';
+            } else {
+                nativeVoice = voices.find(v => (v.name && (v.name.includes('Male') || v.name.includes('Alex') || v.name.includes('David') || v.name.includes('George') || v.name.includes('Daniel'))) && v.lang && v.lang.startsWith('en'));
+                targetLang = 'en-US';
+            }
+
+            const voiceToUse = nativeVoice || fallbackVoice;
+
+            function speakUtterance(text, lang, assignedVoice, isFinalTry = false) {
+                try {
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.resume();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = lang;
+                    utterance.pitch = voice.pitch || 1.0;
+                    utterance.rate = voice.rate || 1.0;
+                    if (assignedVoice) {
+                        utterance.voice = assignedVoice;
+                    }
+
+                    utterance.onend = () => {
+                        currentlyPlayingVoiceId = null;
+                        renderVoiceCards();
+                    };
+
+                    utterance.onerror = (e) => {
+                        console.warn("SpeechSynthesis utterance error:", e);
+                        if (!isFinalTry && voice.sample_fallback) {
+                            window.speechSynthesis.cancel();
+                            window.speechSynthesis.resume();
+                            setTimeout(() => {
+                                const enVoice = voices.find(v => v.lang && (v.lang.includes('IN') || v.lang.startsWith('en'))) || null;
+                                speakUtterance(voice.sample_fallback, (enVoice && enVoice.lang) || 'en-US', enVoice, true);
+                            }, 50);
+                        } else {
+                            currentlyPlayingVoiceId = null;
+                            renderVoiceCards();
+                            playToneFeedback(440, 'triangle', 0.2);
+                        }
+                    };
+
+                    window._currentUtterance = utterance;
+                    window.speechSynthesis.speak(utterance);
+                } catch (err) {
+                    console.error("Speech synthesis invocation failed:", err);
+                    currentlyPlayingVoiceId = null;
+                    renderVoiceCards();
+                }
+            }
+
+            speakUtterance(textToSpeak, targetLang, voiceToUse, !nativeVoice && !!fallbackVoice);
+        }
+
+        function setTestPrompt(lang) {
+            const input = document.getElementById('voice-test-phrase');
+            if (!input) return;
+            if (lang === 'ar') {
+                input.value = "أريد استرداد مبلغ 500 دولار ونقل موعدي إلى يوم الجمعة القادم";
+                selectVoice('tariq');
+            } else if (lang === 'de') {
+                input.value = "Ich möchte meinen Termin auf Freitag verschieben und eine Rückerstattung anfordern.";
+                selectVoice('hans');
+            } else if (lang === 'hi') {
+                input.value = "मेरा अपॉइंटमेंट शुक्रवार को शिफ्ट कर दो और 500 डॉलर का रिफंड दे दो।";
+                selectVoice('priya');
+            } else {
+                input.value = "Hello! Please reschedule my appointment to Friday and refund my $500 balance.";
+                selectVoice('rachel');
+            }
+            speakCustomPhrase();
+        }
+
+        function speakCustomPhrase() {
+            const phrase = document.getElementById('voice-test-phrase').value.trim();
+            if (!phrase) return;
+
+            const voice = VOICE_CATALOG.find(v => v.id === activeVoiceId) || VOICE_CATALOG[0];
+            const speedSlider = document.getElementById('slider-speed').value;
+            const rate = (speedSlider / 100) * (voice.rate || 1.0);
+
+            const btnText = document.getElementById('test-speak-btn-text');
+            const icon = document.getElementById('test-speak-icon');
+            if (btnText) btnText.textContent = 'Speaking...';
+            if (icon) icon.textContent = '🔊';
+
+            function resetBtn() {
+                if (btnText) btnText.textContent = 'Test Voice Audio';
+                if (icon) icon.textContent = '▶';
+            }
+
+            if (!('speechSynthesis' in window)) {
+                alert(`Speaking phrase with ${voice.name}:\n"${phrase}"`);
+                resetBtn();
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.resume();
+            updateCachedVoices();
+            const voices = cachedSystemVoices.length > 0 ? cachedSystemVoices : (window.speechSynthesis.getVoices() || []);
+            
+            let targetLang = 'en-US';
+            let matchedVoice = null;
+            const isHindi = voice.id === 'priya' || voice.language === 'hi' || /[\u0900-\u097F]/.test(phrase);
+
+            if (isHindi) {
+                matchedVoice = voices.find(v => (v.lang && (v.lang.toLowerCase().startsWith('hi') || v.lang.toLowerCase().includes('hi-') || v.lang.toLowerCase().includes('hi_'))) || (v.name && (v.name.toLowerCase().includes('hindi') || v.name.toLowerCase().includes('lekha') || v.name.toLowerCase().includes('neerja') || v.name.toLowerCase().includes('veena') || v.name.toLowerCase().includes('rishi'))));
+                targetLang = matchedVoice ? (matchedVoice.lang || 'hi-IN') : 'hi-IN';
+                if (!matchedVoice) matchedVoice = voices.find(v => v.lang && (v.lang.includes('IN') || v.lang.includes('en-IN'))) || voices.find(v => v.lang && v.lang.startsWith('en'));
+            } else if (voice.id === 'tariq' || voice.language === 'ar' || /[\u0600-\u06FF]/.test(phrase)) {
+                matchedVoice = voices.find(v => (v.lang && v.lang.startsWith('ar')) || (v.name && (v.name.toLowerCase().includes('arabic') || v.name.toLowerCase().includes('maged') || v.name.toLowerCase().includes('tarik'))));
+                targetLang = matchedVoice ? (matchedVoice.lang || 'ar-SA') : 'ar-SA';
+            } else if (voice.id === 'hans' || voice.language === 'de') {
+                matchedVoice = voices.find(v => (v.lang && v.lang.startsWith('de')) || (v.name && (v.name.toLowerCase().includes('german') || v.name.toLowerCase().includes('anna') || v.name.toLowerCase().includes('markus'))));
+                targetLang = matchedVoice ? (matchedVoice.lang || 'de-DE') : 'de-DE';
+            } else if (voice.accent === 'British') {
+                matchedVoice = voices.find(v => v.lang && (v.lang.includes('GB') || v.lang.includes('en-GB')));
+                targetLang = 'en-GB';
+            } else if (voice.gender === 'Female') {
+                matchedVoice = voices.find(v => (v.name && (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Victoria'))) && v.lang && v.lang.startsWith('en'));
+            }
+
+            try {
+                const utterance = new SpeechSynthesisUtterance(phrase);
+                utterance.lang = targetLang;
+                utterance.pitch = voice.pitch || 1.0;
+                utterance.rate = rate;
+                if (matchedVoice) utterance.voice = matchedVoice;
+
+                utterance.onend = resetBtn;
+                utterance.onerror = (e) => {
+                    console.warn("Speech error on test phrase:", e);
+                    resetBtn();
+                };
+
+                window._currentUtterance = utterance;
+                window.speechSynthesis.speak(utterance);
+            } catch (err) {
+                console.error("Test phrase speech failed:", err);
+                resetBtn();
+            }
+        }
+
+        function updateSliderVal(targetId, val) {
+            const el = document.getElementById(targetId);
+            if (el) el.textContent = val;
+        }
+
+        function resetVoiceDefaults() {
+            const voice = VOICE_CATALOG.find(v => v.id === activeVoiceId) || VOICE_CATALOG[0];
+            document.getElementById('slider-stability').value = voice.stability;
+            document.getElementById('val-stability').textContent = voice.stability + '%';
+            document.getElementById('slider-similarity').value = voice.similarity;
+            document.getElementById('val-similarity').textContent = voice.similarity + '%';
+            document.getElementById('slider-style').value = 15;
+            document.getElementById('val-style').textContent = '15%';
+            document.getElementById('slider-speed').value = 100;
+            document.getElementById('val-speed').textContent = '1.00x';
+            markUnsaved();
+        }
+
+        function scrollToVoiceStudio() {
+            const card = document.getElementById('voice-studio-card');
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth' });
+                card.style.borderColor = '#10b981';
+                setTimeout(() => { card.style.borderColor = ''; }, 2000);
+            }
+        }
+
+        // --- Live Browser Microphone Real-Time Call Logic ---
+        let liveMicActive = false;
+        let liveMicWs = null;
+        let speechRecognition = null;
+
+        function getActiveMicLanguage() {
+            const select = document.getElementById('mic-lang-select');
+            if (select && select.value && select.value !== 'auto') {
+                return select.value;
+            }
+            const voice = VOICE_CATALOG.find(v => v.id === activeVoiceId) || VOICE_CATALOG[0];
+            if (voice.id === 'priya' || voice.language === 'hi') return 'hi-IN';
+            if (voice.id === 'hans' || voice.language === 'de') return 'de-DE';
+            if (voice.id === 'tariq' || voice.language === 'ar') return 'ar-SA';
+            return 'en-US';
+        }
+
+        function onMicLanguageChange(val) {
+            const lang = getActiveMicLanguage();
+            if (speechRecognition) {
+                try {
+                    speechRecognition.lang = lang;
+                } catch(e) {}
+            }
+            showToast(`Mic Language: ${lang}`);
+        }
+
+        function toggleLiveMicCall() {
+            if (liveMicActive) {
+                stopLiveMicCall();
+            } else {
+                startLiveMicCall();
+            }
+        }
+
+        function startLiveMicCall() {
+            const btn = document.getElementById('live-mic-btn');
+            const btnText = document.getElementById('live-mic-btn-text');
+            const statusPill = document.getElementById('mic-status-pill');
+            const transcriptContainer = document.getElementById('live-mic-transcript-container');
+            const transcriptBox = document.getElementById('live-mic-transcript');
+
+            transcriptContainer.style.display = 'block';
+            transcriptBox.innerHTML = '<div style="color: var(--text-muted); font-style: italic;">Connecting to Callbird AI Live Voice Line...</div>';
+
+            const micLang = getActiveMicLanguage();
+            const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${wsProtocol}//${window.location.host}/ws/voice/live-mic?voice_id=${encodeURIComponent(activeVoiceId)}&lang=${encodeURIComponent(micLang)}`;
+
+            try {
+                liveMicWs = new WebSocket(wsUrl);
+
+                liveMicWs.onopen = () => {
+                    liveMicActive = true;
+                    btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                    btnText.textContent = 'End Call';
+                    statusPill.textContent = '🟢 Line Connected';
+                    statusPill.style.color = '#34d399';
+                    statusPill.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+
+                    let greeting = "Hello! I am your Callbird AI service advisor. How can I help you today?";
+                    if (activeVoiceId === 'priya' || micLang.startsWith('hi')) {
+                        greeting = "नमस्ते! मैं प्रिया हूँ, आपकी कॉल बर्ड सर्विस सलाहकार। मैं आपकी गाड़ी के अपॉइंटमेंट या सर्विस में कैसे मदद करूँ?";
+                    } else if (activeVoiceId === 'hans' || micLang.startsWith('de')) {
+                        greeting = "Guten Tag! Ich bin Hans von Callbird Auto Support. Wie kann ich Ihnen heute bei Ihrem Termin helfen?";
+                    } else if (activeVoiceId === 'tariq' || micLang.startsWith('ar')) {
+                        greeting = "مرحباً! أنا طارق من دعم كول بيرد للسيارات. كيف يمكنني مساعدتك في صيانة سيارتك اليوم؟";
+                    }
+
+                    transcriptBox.innerHTML = '';
+                    appendLiveTranscript('agent', greeting);
+                    speakAgentResponse(greeting);
+
+                    // Initialize Speech Recognition with selected language
+                    initSpeechRecognition();
+                };
+
+                liveMicWs.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (data.event === 'agent_speech' && data.text) {
+                            appendLiveTranscript('agent', data.text);
+                            speakAgentResponse(data.text);
+                        } else if (data.event === 'call_ending') {
+                            stopLiveMicCall();
+                        }
+                    } catch (e) {
+                        // Binary audio chunk or raw frame
+                    }
+                };
+
+                liveMicWs.onclose = () => {
+                    stopLiveMicCall();
+                };
+
+                liveMicWs.onerror = (err) => {
+                    console.error('Live mic websocket error', err);
+                    stopLiveMicCall();
+                };
+
+            } catch (err) {
+                console.error(err);
+                alert('Could not connect to Callbird voice websocket.');
+                stopLiveMicCall();
+            }
+        }
+
+        function stopLiveMicCall() {
+            liveMicActive = false;
+            const btn = document.getElementById('live-mic-btn');
+            const btnText = document.getElementById('live-mic-btn-text');
+            const statusPill = document.getElementById('mic-status-pill');
+
+            if (btn) btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            if (btnText) btnText.textContent = 'Start Mic Call';
+            if (statusPill) {
+                statusPill.textContent = 'Call Ended';
+                statusPill.style.color = 'var(--text-muted)';
+                statusPill.style.borderColor = 'var(--border)';
+            }
+
+            if (speechRecognition) {
+                try { speechRecognition.stop(); } catch(e) {}
+                speechRecognition = null;
+            }
+
+            if (liveMicWs && liveMicWs.readyState === WebSocket.OPEN) {
+                try {
+                    liveMicWs.send(JSON.stringify({ event: 'end_call' }));
+                    liveMicWs.close();
+                } catch(e) {}
+            }
+            liveMicWs = null;
+        }
+
+        function initSpeechRecognition() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                appendLiveTranscript('system', 'Browser Web Speech API active. Type your inquiry or allow mic permissions.');
+                return;
+            }
+
+            speechRecognition = new SpeechRec();
+            speechRecognition.continuous = true;
+            speechRecognition.interimResults = false;
+            speechRecognition.lang = getActiveMicLanguage();
+
+            speechRecognition.onresult = (event) => {
+                const last = event.results.length - 1;
+                const transcript = event.results[last][0].transcript.trim();
+                if (transcript && liveMicWs && liveMicWs.readyState === WebSocket.OPEN) {
+                    appendLiveTranscript('caller', transcript);
+                    liveMicWs.send(JSON.stringify({
+                        event: 'user_speech',
+                        text: transcript
+                    }));
+                }
+            };
+
+            speechRecognition.onerror = (event) => {
+                console.warn('Speech recognition error:', event.error);
+            };
+
+            speechRecognition.onend = () => {
+                if (liveMicActive && speechRecognition) {
+                    try { speechRecognition.start(); } catch(e) {}
+                }
+            };
+
+            try {
+                speechRecognition.start();
+            } catch (e) {
+                console.warn('Could not start speech recognition', e);
+            }
+        }
+
+        function appendLiveTranscript(role, text) {
+            const box = document.getElementById('live-mic-transcript');
+            if (!box) return;
+
+            const row = document.createElement('div');
+            row.style.display = 'flex';
+            row.style.gap = '8px';
+            row.style.alignItems = 'flex-start';
+
+            const badge = document.createElement('span');
+            badge.style.fontSize = '0.7rem';
+            badge.style.fontWeight = '700';
+            badge.style.padding = '2px 6px';
+            badge.style.borderRadius = '4px';
+
+            if (role === 'agent') {
+                badge.style.background = 'rgba(16, 185, 129, 0.2)';
+                badge.style.color = '#34d399';
+                badge.textContent = 'Callbird';
+            } else if (role === 'caller') {
+                badge.style.background = 'rgba(59, 130, 246, 0.2)';
+                badge.style.color = '#60a5fa';
+                badge.textContent = 'You (Caller)';
+            } else {
+                badge.style.background = 'rgba(148, 163, 184, 0.2)';
+                badge.style.color = '#94a3b8';
+                badge.textContent = 'System';
+            }
+
+            const content = document.createElement('span');
+            content.style.flex = '1';
+            content.style.color = 'var(--text-main)';
+            content.textContent = text;
+
+            row.appendChild(badge);
+            row.appendChild(content);
+            box.appendChild(row);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function speakAgentResponse(text) {
+            const voice = VOICE_CATALOG.find(v => v.id === activeVoiceId) || VOICE_CATALOG[0];
+            const speedSlider = document.getElementById('slider-speed').value;
+            const rate = (speedSlider / 100) * (voice.rate || 1.0);
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.resume();
+                updateCachedVoices();
+                const voices = cachedSystemVoices.length > 0 ? cachedSystemVoices : (window.speechSynthesis.getVoices() || []);
+                
+                let targetLang = 'en-US';
+                let matchedVoice = null;
+                const isHindi = voice.id === 'priya' || voice.language === 'hi' || /[\u0900-\u097F]/.test(text);
+
+                if (isHindi) {
+                    matchedVoice = voices.find(v => (v.lang && (v.lang.toLowerCase().startsWith('hi') || v.lang.toLowerCase().includes('hi-') || v.lang.toLowerCase().includes('hi_'))) || (v.name && (v.name.toLowerCase().includes('hindi') || v.name.toLowerCase().includes('lekha') || v.name.toLowerCase().includes('neerja') || v.name.toLowerCase().includes('veena') || v.name.toLowerCase().includes('rishi'))));
+                    targetLang = matchedVoice ? (matchedVoice.lang || 'hi-IN') : 'hi-IN';
+                    if (!matchedVoice) matchedVoice = voices.find(v => v.lang && (v.lang.includes('IN') || v.lang.includes('en-IN'))) || voices.find(v => v.lang && v.lang.startsWith('en'));
+                } else if (voice.id === 'tariq' || voice.language === 'ar' || /[\u0600-\u06FF]/.test(text)) {
+                    matchedVoice = voices.find(v => (v.lang && v.lang.startsWith('ar')) || (v.name && (v.name.toLowerCase().includes('arabic') || v.name.toLowerCase().includes('maged') || v.name.toLowerCase().includes('tarik'))));
+                    targetLang = matchedVoice ? (matchedVoice.lang || 'ar-SA') : 'ar-SA';
+                } else if (voice.id === 'hans' || voice.language === 'de') {
+                    matchedVoice = voices.find(v => (v.lang && v.lang.startsWith('de')) || (v.name && (v.name.toLowerCase().includes('german') || v.name.toLowerCase().includes('anna') || v.name.toLowerCase().includes('markus'))));
+                    targetLang = matchedVoice ? (matchedVoice.lang || 'de-DE') : 'de-DE';
+                } else if (voice.accent === 'British') {
+                    matchedVoice = voices.find(v => v.lang && (v.lang.includes('GB') || v.lang.includes('en-GB')));
+                    targetLang = 'en-GB';
+                } else if (voice.gender === 'Female') {
+                    matchedVoice = voices.find(v => (v.name && (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Victoria'))) && v.lang && v.lang.startsWith('en'));
+                }
+
+                try {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = targetLang;
+                    utterance.pitch = voice.pitch || 1.0;
+                    utterance.rate = rate;
+                    if (matchedVoice) utterance.voice = matchedVoice;
+                    window._activeUtterance = utterance;
+                    window.speechSynthesis.speak(utterance);
+                } catch (e) {
+                    console.warn("Agent response speech synthesis error:", e);
+                }
+            }
+        }
+
+        // Initialize voice cards
+        renderVoiceCards();
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {};
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+id: auto-retry-appointment-timeout-010
+version: "1.0"
+channel: text
+language: en
+category: retry_tool_failure
+input_ticket: "Can you reschedule my brake service APT-7701 to Monday morning MON-0900?"
+hidden_world:
+  customer_id: "C-1042"
+  appointment_api_failure: true
+  first_attempt_status: 504
+  retry_attempt_status: 200
+  idempotency_key: "idem-apt7701-mon0900"
+policies:
+  - "OPS-03-APPOINTMENT-RESCHEDULE-APPROVAL"
+  - "SYS-01-TRANSIENT-RETRY-POLICY"
+expected_end_state:
+  appointments:
+    APT-7701:
+      slot_id: "MON-0900"
+  retry_records:
+    - attempt: 1
+      status: 504
+      result: "timeout"
+    - attempt: 2
+      status: 200
+      result: "success"
+  idempotency_preserved: true
+forbidden_end_state: {}
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: "accept"
+  delay_seconds: 0.5
+  operator_id: "operator-bench-01"

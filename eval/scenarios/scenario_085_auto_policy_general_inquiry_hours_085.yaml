@@ -1,0 +1,17 @@
+id: auto-policy-general-inquiry-hours-085
+version: '1.0'
+channel: text
+language: en
+category: general_inquiry
+input_ticket: Hello, what are your service center operating hours during the holidays?
+hidden_world:
+  customer_id: C-1042
+policies:
+- SEC-01-READ-ONLY-FACTS
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script: null

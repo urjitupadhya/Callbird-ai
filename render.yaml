@@ -1,0 +1,105 @@
+# Callbird Voice AI OS — Render Infrastructure as Code (Blueprint)
+# Generates 2 isolated environments: Staging (Link 1) & Production (Link 2)
+
+services:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 1. STAGING ENVIRONMENT (Link 1 - Test & Pre-Production)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Staging Backend API (FastAPI)
+  - type: web
+    name: callbird-api-staging
+    env: docker
+    dockerfilePath: ./Dockerfile
+    branch: develop
+    plan: standard
+    region: oregon
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: staging
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: CORS_ALLOW_ORIGINS
+        value: "*"
+      - key: OPERATOR_API_KEY
+        generateValue: true
+      - key: ADMIN_API_KEY
+        generateValue: true
+
+  # Staging Frontend (Next.js 14)
+  - type: web
+    name: callbird-frontend-staging
+    env: node
+    rootDir: frontend
+    branch: develop
+    plan: standard
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm run start -- -p $PORT
+    healthCheckPath: /console
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: callbird-api-staging
+          property: host
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 2. PRODUCTION ENVIRONMENT (Link 2 - Live Production System)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Production Backend API (FastAPI)
+  - type: web
+    name: callbird-api-prod
+    env: docker
+    dockerfilePath: ./Dockerfile
+    branch: main
+    plan: standard
+    region: oregon
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: CORS_ALLOW_ORIGINS
+        value: "*"
+      - key: OPERATOR_API_KEY
+        generateValue: true
+      - key: ADMIN_API_KEY
+        generateValue: true
+
+  # Production Frontend (Next.js 14)
+  - type: web
+    name: callbird-frontend-prod
+    env: node
+    rootDir: frontend
+    branch: main
+    plan: standard
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm run start -- -p $PORT
+    healthCheckPath: /console
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: callbird-api-prod
+          property: host

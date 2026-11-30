@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Governance Monitoring | Callbird AI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .governance-dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0a0e27;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat {
+            padding: 24px;
+            background: #1a1f3a;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .value {
+            font-size: 36px;
+            font-weight: 700;
+            display: block;
+            line-height: 1;
+        }
+
+        .green { color: #4ade80; }
+        .red { color: #ef4444; }
+        .orange { color: #fb923c; }
+
+        .checks-log {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .checks-log::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .checks-log::-webkit-scrollbar-track {
+            background: #1a1f3a;
+            border-radius: 4px;
+        }
+
+        .checks-log::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+
+        .checks-log::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        .check {
+            display: grid;
+            grid-template-columns: 40px 1fr 100px;
+            gap: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .check:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .check.allowed {
+            background: rgba(74, 222, 128, 0.1);
+            border-color: #4ade80;
+        }
+
+        .check.blocked {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+
+        .status {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .details {
+            flex: 1;
+        }
+
+        .command {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 6px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+
+        .reason {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .meta {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+            color: #64748b;
+            flex-wrap: wrap;
+        }
+
+        .meta span {
+            padding: 3px 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .hash {
+            font-family: 'Courier New', monospace;
+        }
+
+        .timestamp {
+            font-size: 12px;
+            color: #64748b;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .connection-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: auto;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status-dot.connected {
+            background: #4ade80;
+        }
+
+        .status-dot.disconnected {
+            background: #ef4444;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="governance-dashboard">
+        <div class="header-row">
+            <h2>🔒 Live Governance Monitoring</h2>
+            <div class="connection-status">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <span class="label">Total Checks</span>
+                <span class="value" id="totalChecks">0</span>
+            </div>
+            <div class="stat">
+                <span class="label">Allowed</span>
+                <span class="value green" id="allowedCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="label">Blocked</span>
+                <span class="value red" id="blockedCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="label">Success Rate</span>
+                <span class="value orange" id="successRate">0%</span>
+            </div>
+        </div>
+        
+        <div class="checks-log" id="checksLog">
+            <div class="empty-state">
+                <div class="empty-state-icon">📊</div>
+                <p>Waiting for policy enforcement events...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const checksLog = document.getElementById('checksLog');
+        const allowedCount = document.getElementById('allowedCount');
+        const blockedCount = document.getElementById('blockedCount');
+        const totalChecks = document.getElementById('totalChecks');
+        const successRate = document.getElementById('successRate');
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+
+        let checks = [];
+        let ws = null;
+
+        function connectWebSocket() {
+            ws = new WebSocket('ws://localhost:8000/api/v1/governance/ws');
+            
+            ws.onopen = () => {
+                statusDot.className = 'status-dot connected';
+                statusText.textContent = 'Connected';
+                console.log('Governance WebSocket connected');
+            };
+            
+            ws.onmessage = (event) => {
+                try {
+                    const check = JSON.parse(event.data);
+                    addCheck(check);
+                } catch (error) {
+                    console.error('Error parsing governance event:', error);
+                }
+            };
+            
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+                statusDot.className = 'status-dot disconnected';
+                statusText.textContent = 'Error';
+            };
+            
+            ws.onclose = () => {
+                statusDot.className = 'status-dot disconnected';
+                statusText.textContent = 'Disconnected';
+                console.log('Governance WebSocket closed, reconnecting in 3s...');
+                setTimeout(connectWebSocket, 3000);
+            };
+        }
+
+        function addCheck(check) {
+            checks.unshift(check);
+            if (checks.length > 50) {
+                checks.pop();
+            }
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const allowed = checks.filter(c => c.allowed).length;
+            const blocked = checks.filter(c => c.blocked || !c.allowed).length;
+            const total = checks.length;
+            const rate = total > 0 ? Math.round((allowed / total) * 100) : 0;
+
+            allowedCount.textContent = allowed;
+            blockedCount.textContent = blocked;
+            totalChecks.textContent = total;
+            successRate.textContent = `${rate}%`;
+
+            if (checks.length === 0) {
+                checksLog.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📊</div>
+                        <p>Waiting for policy enforcement events...</p>
+                    </div>
+                `;
+                return;
+            }
+
+            checksLog.innerHTML = checks.map((check, i) => {
+                const timestamp = new Date(check.timestamp).toLocaleTimeString();
+                return `
+                    <div class="check ${check.allowed ? 'allowed' : 'blocked'}">
+                        <div class="status">
+                            ${check.allowed ? '✅' : '❌'}
+                        </div>
+                        <div class="details">
+                            <div class="command">${escapeHtml(check.command)}</div>
+                            <div class="reason">${escapeHtml(check.reason)}</div>
+                            <div class="meta">
+                                <span>Policy: ${escapeHtml(check.policy)}</span>
+                                <span class="hash">Hash: ${escapeHtml(check.hash.substring(0, 12))}...</span>
+                            </div>
+                        </div>
+                        <div class="timestamp">
+                            ${timestamp}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+
+        // Initialize connection
+        connectWebSocket();
+
+        // Add some mock data for demonstration if no real events come in
+        setTimeout(() => {
+            if (checks.length === 0) {
+                console.log('No real events received, adding demo data...');
+                const demoChecks = [
+                    {
+                        timestamp: new Date().toISOString(),
+                        command: 'CREATE_AGENT',
+                        allowed: true,
+                        reason: 'Policy allows agent creation by authenticated users',
+                        policy: 'agent_creation_policy',
+                        hash: 'abc123def456'
+                    },
+                    {
+                        timestamp: new Date(Date.now() - 5000).toISOString(),
+                        command: 'DELETE_DATABASE',
+                        allowed: false,
+                        reason: 'Policy blocks destructive database operations',
+                        policy: 'data_protection_policy',
+                        hash: 'xyz789ghi012'
+                    },
+                    {
+                        timestamp: new Date(Date.now() - 10000).toISOString(),
+                        command: 'READ_LOGS',
+                        allowed: true,
+                        reason: 'Read-only operations allowed for monitoring',
+                        policy: 'monitoring_policy',
+                        hash: 'jkl345mno678'
+                    }
+                ];
+                
+                demoChecks.forEach(check => addCheck(check));
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

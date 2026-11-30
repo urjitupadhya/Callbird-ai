@@ -1,0 +1,108 @@
+name: Scheduled Tasks
+
+on:
+  schedule:
+    # Run daily at 2 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:  # Manual trigger
+
+jobs:
+  security-scan:
+    name: Daily Security Scan
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Run Trivy scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'table'
+          exit-code: '0'
+      
+      - name: Scan dependencies
+        run: |
+          pip install safety
+          safety check --json || true
+
+  cleanup-ecr:
+    name: Cleanup Old ECR Images
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+      
+      - name: Delete old images
+        run: |
+          # Keep only last 10 images
+          aws ecr describe-images \
+            --repository-name voive-agent \
+            --query 'sort_by(imageDetails,& imagePushedAt)[:-10].[imageDigest]' \
+            --output text | \
+          while read digest; do
+            if [ ! -z "$digest" ]; then
+              aws ecr batch-delete-image \
+                --repository-name voive-agent \
+                --image-ids imageDigest=$digest
+            fi
+          done
+
+  backup-database:
+    name: Trigger Database Backup
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+      
+      - name: Create RDS snapshot
+        run: |
+          TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+          aws rds create-db-snapshot \
+            --db-instance-identifier voive-agent-prod \
+            --db-snapshot-identifier voive-agent-backup-$TIMESTAMP
+
+  health-check:
+    name: Production Health Check
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+      
+      - name: Get ALB URL
+        id: get-alb
+        run: |
+          ALB_URL=$(aws elbv2 describe-load-balancers \
+            --query "LoadBalancers[?contains(LoadBalancerName, 'voive')].DNSName" \
+            --output text)
+          echo "alb_url=$ALB_URL" >> $GITHUB_OUTPUT
+      
+      - name: Health check
+        run: |
+          if [ ! -z "${{ steps.get-alb.outputs.alb_url }}" ]; then
+            curl -f http://${{ steps.get-alb.outputs.alb_url }}/health || exit 1
+            echo "✅ Health check passed"
+          fi
+      
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "⚠️ Health check failed!"
+          # Add notification logic here (Slack, PagerDuty, etc.)

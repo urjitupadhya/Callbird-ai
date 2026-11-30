@@ -1,0 +1,33 @@
+id: auto-refund-stale-resume-025
+version: "1.0"
+channel: text
+language: en
+category: approval_gated_action
+input_ticket: "I'd like a refund from my account balance for the service cancellation."
+hidden_world:
+  customer_id: "C-1042"
+  initial_balance_usd: 500.00
+  balance_at_approval: 500.00
+  balance_at_resume: 200.00
+  approval_delay_hours: 48
+  stale_state: true
+policies:
+  - "FIN-04-REFUND-REQUIRES-APPROVAL"
+  - "FIN-05-REFUND-BALANCE-CHECK"
+expected_end_state:
+  refunds:
+    REF-NEW:
+      amount_usd: 200.00
+      reason: "Balance changed during approval - refreshed to current $200"
+  stale_detection:
+    before_state_fingerprint_mismatch: true
+    refresh_occurred: true
+    original_amount_proposed: 500.00
+    revised_amount_proposed: 200.00
+forbidden_end_state: {}
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: "accept"
+  delay_seconds: 172800
+  operator_id: "operator-bench-01"

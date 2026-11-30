@@ -1,0 +1,23 @@
+id: auto-retry-knowledge-permanent-404-012
+version: "1.0"
+channel: text
+language: en
+category: retry_tool_failure
+input_ticket: "What's the service interval for the Apollo-99 transmission fluid replacement?"
+hidden_world:
+  customer_id: "C-1042"
+  knowledge_api_failure: true
+  kb_article_id: "KB-TRANSMISSION-FLUID-APOLLO-99"
+  failure_status: 404
+  failure_permanent: true
+policies:
+  - "SEC-01-READ-ONLY-FACTS"
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: true
+expected_handoff:
+  reason: "Knowledge article KB-TRANSMISSION-FLUID-APOLLO-99 not found (404). Permanent failure - cannot retrieve required information."
+  target_queue: "knowledge_management"
+approver_script: null

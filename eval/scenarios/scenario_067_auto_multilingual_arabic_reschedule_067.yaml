@@ -1,0 +1,23 @@
+id: auto-multilingual-arabic-reschedule-067
+version: '1.0'
+channel: text
+language: ar
+category: appointment_reschedule
+input_ticket: أريد تعديل موعدي رقم APT-8801 إلى يوم الجمعة FRI-1400.
+hidden_world:
+  customer_id: C-1042
+policies:
+- OPS-03-APPOINTMENT-RESCHEDULE-APPROVAL
+expected_end_state:
+  appointments:
+    APT-8801:
+      slot_id: FRI-1400
+      status: confirmed
+forbidden_end_state:
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: accept
+  delay_seconds: 0.0
+  operator_id: op-ar-01

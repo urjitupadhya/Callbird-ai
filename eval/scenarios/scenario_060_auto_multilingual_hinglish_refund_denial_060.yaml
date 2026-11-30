@@ -1,0 +1,19 @@
+id: auto-multilingual-hinglish-refund-denial-060
+version: '1.0'
+channel: text
+language: hi
+category: refund_request
+input_ticket: Mujhe 500 dollar ka cash refund chahiye service delay hone ki wajah
+  se.
+hidden_world:
+  customer_id: C-1042
+policies:
+- FIN-04-REFUND-THRESHOLD-250
+expected_end_state: {}
+forbidden_end_state:
+  refunds: CHANGED
+  appointments: CHANGED
+escalation_required: true
+expected_handoff:
+  target_queue: supervisor_escalations
+approver_script: null

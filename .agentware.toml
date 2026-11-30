@@ -1,0 +1,21 @@
+# Agentware 2026 Submission Configuration
+[submission]
+name = "Callbird AI"
+track = "open-track"
+title = "Callbird AI - Autonomous Voice Telephony Platform with Outside-the-Prompt Governance"
+pitch = "Autonomous voice agent for automotive aftersales and fleet dispatch that enforces business policies, financial limits, and kill switches in code—outside the prompt."
+repo = "https://github.com/urjitupadhya/Voive-agent"
+demo_video = "https://youtu.be/callbird-ai-demo"
+team = ["Urjit Upadhyay"]
+
+[safety]
+guardrails = true
+live_monitoring = true
+kill_switch = true
+audit_trail = true
+
+[partner_challenges]
+pigeon_relay = true
+the_last_ten_minutes = true
+keenable = true
+cyberwave = false

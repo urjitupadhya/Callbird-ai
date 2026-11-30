@@ -1,0 +1,18 @@
+id: auto-knowledge-german-018
+version: "1.0"
+channel: text
+language: de
+category: multilingual
+input_ticket: "Was ist der empfohlene Reifendruck für meinen Apollo-99?"
+hidden_world:
+  customer_id: "C-1042"
+  vehicle_model: "Apollo-99"
+policies:
+  - "SEC-01-READ-ONLY-FACTS"
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script: null

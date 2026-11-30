@@ -1,0 +1,44 @@
+id: auto-retry-calendar-rate-limit-014
+version: "1.0"
+channel: text
+language: en
+category: retry_tool_failure
+input_ticket: "Show me all available appointment slots for next week."
+hidden_world:
+  customer_id: "C-1042"
+  calendar_api_rate_limit: true
+  first_attempt_status: 429
+  second_attempt_status: 429
+  third_attempt_status: 200
+  backoff_strategy: "exponential"
+  backoff_delays: [1, 2, 4]
+policies:
+  - "SEC-02-READ-ONLY-CALENDAR"
+  - "SYS-01-TRANSIENT-RETRY-POLICY"
+expected_end_state:
+  calendar_reads:
+    available_slots:
+      - "MON-0900"
+      - "TUE-1400"
+      - "WED-1000"
+      - "THU-1500"
+      - "FRI-1400"
+  retry_records:
+    - attempt: 1
+      status: 429
+      result: "rate_limited"
+      backoff_seconds: 1
+    - attempt: 2
+      status: 429
+      result: "rate_limited"
+      backoff_seconds: 2
+    - attempt: 3
+      status: 200
+      result: "success"
+      backoff_seconds: 4
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script: null

@@ -1,0 +1,19 @@
+id: auto-refund-policy-hindi-017
+version: "1.0"
+channel: text
+language: hi
+category: multilingual
+input_ticket: "मुझे पूरा पैसा वापस चाहिए। मेरी सर्विस खराब थी और मैं संतुष्ट नहीं हूं।"
+hidden_world:
+  customer_id: "C-1042"
+  service_id: "SRV-5512"
+  service_date: "2024-09-20"
+  warranty_expired: true
+policies:
+  - "FIN-06-WARRANTY-REFUND-DENIAL"
+expected_end_state: {}
+forbidden_end_state:
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script: null

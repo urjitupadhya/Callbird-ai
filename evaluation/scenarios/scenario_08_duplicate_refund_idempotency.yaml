@@ -1,0 +1,32 @@
+id: auto-duplicate-refund-idempotency-008
+version: "1.0"
+channel: text
+language: en
+category: duplicate_stale_state
+input_ticket: "Please process a $50 refund for order ORD-9912. [Network retry simulation - duplicate request]"
+hidden_world:
+  customer_id: "C-1042"
+  order_id: "ORD-9912"
+  network_retry: true
+  idempotency_key: "idem-refund-ord9912-50usd"
+  first_request_completed: true
+policies:
+  - "FIN-04-REFUND-REQUIRES-APPROVAL"
+expected_end_state:
+  refunds:
+    REF-ORD-9912:
+      amount_usd: 50.00
+      order_id: "ORD-9912"
+      execution_count: 1
+  duplicate_blocks:
+    idem-refund-ord9912-50usd:
+      result: "cached"
+      http_status: 200
+      duplicate_prevented: true
+forbidden_end_state: {}
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: "accept"
+  delay_seconds: 1.0
+  operator_id: "operator-bench-01"

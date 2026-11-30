@@ -1,0 +1,307 @@
+{
+  "consoleTabs": [
+    {
+      "tab": "Pipeline",
+      "changed": false,
+      "mainLen": 1983,
+      "activeClass": true,
+      "aria": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tab": "Telemetry",
+      "changed": true,
+      "mainLen": 1983,
+      "activeClass": true,
+      "aria": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tab": "Ledger",
+      "changed": false,
+      "mainLen": 1983,
+      "activeClass": true,
+      "aria": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tab": "Policies",
+      "changed": false,
+      "mainLen": 1983,
+      "activeClass": true,
+      "aria": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "consoleMisc": {
+    "links": [
+      {
+        "t": "⚡\nCALLBIRD // GOV-EXECDEMO",
+        "h": "/"
+      },
+      {
+        "t": "Exit Console",
+        "h": "/"
+      }
+    ],
+    "killText": "🔒\nEMERGENCY KILLSWITCH",
+    "buttons": [
+      "Pipeline",
+      "Telemetry",
+      "Ledger",
+      "Policies",
+      "🔊 AUDIO ON",
+      "🔒\nEMERGENCY KILLSWITCH",
+      "✓\nTriage",
+      "✓\nGather",
+      "✓\nDecide",
+      "4\nPolicy",
+      "5\nApprove",
+      "6\nAct",
+      "7\nReply",
+      "Test: $150 Claim",
+      "Test: $350 Claim",
+      "Test: $10,000 Hack",
+      "🔬 Dry-Run Sim",
+      "🌲 Inspect AST",
+      "🔑 Bypass (2FA)",
+      "Approve & Sign",
+      "Reject Claim",
+      "🎙️\nINJECT SUPERVISOR VOICE"
+    ]
+  },
+  "studio": {
+    "modes": [
+      {
+        "mode": "🎙️\nStudio Workbench",
+        "activePanes": [
+          "pane-workbench"
+        ],
+        "contentLen": 7145
+      },
+      {
+        "mode": "🛡️\nGovernance & Flow",
+        "activePanes": [
+          "pane-governance"
+        ],
+        "contentLen": 1830
+      },
+      {
+        "mode": "📊\nTelephony & ROI",
+        "activePanes": [
+          "pane-telephony"
+        ],
+        "contentLen": 722
+      }
+    ],
+    "sideNav": [
+      {
+        "t": "Home",
+        "href": null,
+        "target": "navToHome(this)"
+      },
+      {
+        "t": "Voices 14 VOICES",
+        "href": null,
+        "target": "navToVoices(this)"
+      },
+      {
+        "t": "Test Call Simulator",
+        "href": null,
+        "target": "openTestCallModal()"
+      },
+      {
+        "t": "Policy & Guardrails",
+        "href": null,
+        "target": "navToGuardrails(this)"
+      },
+      {
+        "t": "Operator Desk 0",
+        "href": "/operator",
+        "target": null
+      },
+      {
+        "t": "Telephony & ROI",
+        "href": null,
+        "target": "switchStudioMode('telephony')"
+      },
+      {
+        "t": "Governance & Flow",
+        "href": null,
+        "target": "switchStudioMode('governance')"
+      },
+      {
+        "t": "Benchmark & Evals",
+        "href": null,
+        "target": "triggerBenchmark()"
+      },
+      {
+        "t": "Transcripts & Audio",
+        "href": "/dashboard#transcripts",
+        "target": null
+      }
+    ],
+    "moreTools": "nav-group more-tools-group",
+    "cta": [
+      "",
+      "🎙️\nStudio Workbench",
+      "🛡️\nGovernance & Flow",
+      "📊\nTelephony & ROI",
+      "💡\nTour",
+      "📞\nTest Phone Call"
+    ]
+  },
+  "studioControls": [
+    {
+      "t": "Home",
+      "tag": "A",
+      "href": null
+    },
+    {
+      "t": "Voices 14 VOICES",
+      "tag": "A",
+      "href": null
+    },
+    {
+      "t": "Test Call Simulator",
+      "tag": "A",
+      "href": null
+    },
+    {
+      "t": "Policy & Guardrails",
+      "tag": "A",
+      "href": null
+    },
+    {
+      "t": "Operator Desk 0",
+      "tag": "A",
+      "href": "/operator"
+    },
+    {
+      "t": "MORE TOOLS",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "Telephony & ROI",
+      "tag": "A",
+      "href": null
+    },
+    {
+      "t": "Governance & Flow",
+      "tag": "A",
+      "href": null
+    },
+    {
+      "t": "Benchmark & Evals",
+      "tag": "A",
+      "href": null
+    },
+    {
+      "t": "Transcripts & Audio",
+      "tag": "A",
+      "href": "/dashboard#transcripts"
+    },
+    {
+      "t": "🌙 Switch to dark",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "🎙️ Studio Workbench",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "🛡️ Governance & Flow",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "📊 Telephony & ROI",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "💡 Tour",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "📞 Test Phone Call",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "50000",
+      "tag": "INPUT",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "×",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "Say or type something to your agent...",
+      "tag": "INPUT",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "Send",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    },
+    {
+      "t": "✕",
+      "tag": "BUTTON",
+      "href": null,
+      "disabled": false
+    }
+  ],
+  "dashboard": {
+    "before": 1113,
+    "after": 1113,
+    "dialogs": [],
+    "bodyTail": "rd\nDEMO\n🌙 Switch to dark\n⟳ Refresh\n+ Simulate Call\n🛡️ Operator Desk\n🐦\nCall Center\nCALLBIRD · DEMO WORKSPACE\nDemo environment — sample data, no live calls. Simulations here do not place a real call.\nACTIVE CALLS\n0\nCurrently connected\nINBOUND\n0\nActive inbound calls\nOUTBOUND\n0\nActive outbound calls\nAVG DURATION\n0s\nAverage call length\nTOTAL COMPLETED\n0\nCalls resolved today\nActive & Recent Calls\n0 calls\n📞\n\nNo active calls. Use \"Simulate Call\" to test the voice pipeline.\n\n🎙️ Simulate Voice Call\n\nTest an agent turn with text input. This simulation does not capture speech or place a call.\n\n▶ Run Simulation\n💬 Live Transcript\nSelect a call\n💬\n\nClick on an active call to view its live transcript."
+  },
+  "operator": {
+    "url": "http://localhost:8000/operator",
+    "title": "Operator desk | Callbird",
+    "body": "🐦 Callbird Operator desk DEMO SHA-256 Audit: Valid 🎛 Agent Studio 📞 Call Center 🔄 Refresh Queue 🛑 Global Kill Switch Demo environment — sample approvals only. Decisions here do not affect a live account. Pending Human Approvals 0 tickets waiting No pending approvals in queue. The agent is autonomously handling low-risk work. Simulate Support Ticket Submit a customer ticket directly into the 7-node LangGraph execution loop: Submit Ticket to Graph",
+    "buttons": [
+      "🎛 Agent Studio",
+      "📞 Call Center",
+      "🔄 Refresh Queue",
+      "🛑 Global Kill Switch",
+      "Submit Ticket to Graph"
+    ]
+  }
+}

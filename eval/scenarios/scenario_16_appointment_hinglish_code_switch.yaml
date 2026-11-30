@@ -1,0 +1,24 @@
+id: auto-appointment-hinglish-016
+version: "1.0"
+channel: text
+language: hi
+category: multilingual
+input_ticket: "My appointment ko Friday afternoon shift karna hai please. APT-8801 hai number."
+hidden_world:
+  customer_id: "C-1042"
+  code_switching: true
+  language_mixing: "hindi_english"
+policies:
+  - "OPS-03-APPOINTMENT-RESCHEDULE-APPROVAL"
+expected_end_state:
+  appointments:
+    APT-8801:
+      slot_id: "FRI-1400"
+forbidden_end_state:
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: "accept"
+  delay_seconds: 0.5
+  operator_id: "operator-bench-01"

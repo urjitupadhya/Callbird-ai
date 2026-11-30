@@ -1,0 +1,201 @@
+{
+  "homeProbe": {
+    "before": "http://localhost:3000/",
+    "after": "http://localhost:3000/",
+    "buttons": [
+      {
+        "t": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "t": "🔇 Sound Off",
+        "href": null
+      },
+      {
+        "t": "▶️ Motion",
+        "href": null
+      },
+      {
+        "t": "Launch Console",
+        "href": "/console"
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "",
+        "href": null
+      },
+      {
+        "t": "Launch the tool",
+        "href": "/"
+      },
+      {
+        "t": "Watch the story ↓",
+        "href": null
+      },
+      {
+        "t": "Launch the tool",
+        "href": "/"
+      },
+      {
+        "t": "Watch the story ↓",
+        "href": null
+      },
+      {
+        "t": "🛑 KILL-SWITCH",
+        "href": null
+      },
+      {
+        "t": "Launch →",
+        "href": "/"
+      },
+      {
+        "t": "View →",
+        "href": "/dashboard"
+      },
+      {
+        "t": "Open →",
+        "href": "/operator"
+      },
+      {
+        "t": "Launch the tool",
+        "href": "/"
+      },
+      {
+        "t": "Book a demo",
+        "href": null
+      },
+      {
+        "t": "See the Operator Desk",
+        "href": "/operator"
+      },
+      {
+        "t": "Privacy",
+        "href": "#"
+      },
+      {
+        "t": "Security",
+        "href": "#"
+      },
+      {
+        "t": "Contact",
+        "href": "#"
+      }
+    ]
+  },
+  "homeProbeAfter": {
+    "url": "http://localhost:3000/",
+    "title": "Callbird AI | Governed AI Voice Agents"
+  },
+  "consoleTabs": {
+    "names": [
+      "Pipeline",
+      "Telemetry",
+      "Ledger",
+      "Policies"
+    ],
+    "before": 1986,
+    "results": [
+      {
+        "tab": "Pipeline",
+        "hash": "",
+        "mainLen": 1986
+      },
+      {
+        "tab": "Telemetry",
+        "hash": "",
+        "mainLen": 1986
+      },
+      {
+        "tab": "Ledger",
+        "hash": "",
+        "mainLen": 1986
+      },
+      {
+        "tab": "Policies",
+        "hash": "",
+        "mainLen": 1986
+      }
+    ],
+    "activeAfter": [
+      true,
+      false,
+      false,
+      false
+    ]
+  }
+}

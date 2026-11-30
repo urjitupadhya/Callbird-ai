@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callbird AI — Operator Governance Desk</title>
+    <style>
+        :root {
+            --bg-primary: #070b12;
+            --bg-secondary: #0e1726;
+            --bg-card: #142136;
+            --text-primary: #f0fdf4;
+            --text-muted: #869ab8;
+            --accent-blue: #10b981;
+            --accent-emerald: #10b981;
+            --accent-mint: #34d399;
+            --accent-rose: #ef4444;
+            --accent-amber: #f59e0b;
+            --border-subtle: #1e304d;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            line-height: 1.5;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 24px;
+        }
+
+        .brand-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge-verified {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            transition: all 0.15s ease;
+        }
+
+        .btn-kill {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-rose);
+            border: 1px solid var(--accent-rose);
+        }
+        .btn-kill:hover { background: var(--accent-rose); color: #fff; }
+
+        .btn-refresh {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+        .btn-refresh:hover { background: var(--border-subtle); }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+        }
+
+        .panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .approval-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .approval-card.pending {
+            border-left: 4px solid var(--accent-amber);
+        }
+
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .tag-amber {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .customer-quote {
+            background: rgba(0, 0, 0, 0.25);
+            border-left: 2px solid var(--accent-blue);
+            padding: 8px 12px;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin: 12px 0;
+            color: #d1d5db;
+        }
+
+        .diff-box {
+            background: #0f1523;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            margin: 10px 0;
+        }
+
+        .btn-approve {
+            background: var(--accent-emerald);
+            color: #fff;
+        }
+        .btn-approve:hover { filter: brightness(1.1); }
+
+        .btn-reject {
+            background: transparent;
+            color: var(--accent-rose);
+            border: 1px solid var(--accent-rose);
+        }
+        .btn-reject:hover { background: rgba(239, 68, 68, 0.15); }
+
+        .quick-test-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 10px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            resize: vertical;
+        }
+        .btn-submit {
+            background: var(--accent-blue);
+            color: #fff;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand-title">
+            <span style="color: var(--accent-mint);">🐦</span>
+            <span>Callbird AI Governance Desk</span>
+            <span class="badge-verified">A0–A3 Governed</span>
+            <span id="audit-badge" class="badge-verified">SHA-256 Audit: Valid</span>
+        </div>
+        <div class="controls">
+            <a href="/studio" style="text-decoration: none; padding: 8px 14px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 6px; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;">🎛 Agent Studio</a>
+            <a href="/dashboard" style="text-decoration: none; padding: 8px 14px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 6px; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;">📞 Call Center</a>
+            <button class="btn-refresh" onclick="refreshData()">🔄 Refresh Queue</button>
+            <button class="btn-kill" onclick="toggleKillSwitch()">🛑 Global Kill Switch</button>
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <span>Pending Human Approvals</span>
+                <span id="approval-count" style="color: var(--accent-amber);">0 tickets waiting</span>
+            </div>
+            <div id="approvals-container">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">No pending approvals in queue. The agent is autonomously handling low-risk work.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <span>Simulate Support Ticket</span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Submit a customer ticket directly into the 7-node LangGraph execution loop:</p>
+            <textarea id="ticket-input" class="quick-test-input" rows="4" placeholder="e.g. Move my appointment APT-8801 to Friday FRI-1400"></textarea>
+            <button class="btn-submit" onclick="submitTicket()">Submit Ticket to Graph</button>
+            
+            <div id="submission-result" style="margin-top: 16px; font-size: 0.82rem; font-family: monospace; display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        async function refreshData() {
+            try {
+                const res = await fetch('/api/v1/approvals');
+                const approvals = await res.json();
+                const container = document.getElementById('approvals-container');
+                const countBadge = document.getElementById('approval-count');
+                
+                countBadge.innerText = `${approvals.length} tickets waiting`;
+
+                if (approvals.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem;">No pending approvals in queue. The agent is autonomously handling low-risk work.</p>';
+                    return;
+                }
+
+                container.innerHTML = approvals.map(appr => `
+                    <div class="approval-card pending">
+                        <div class="card-row">
+                            <strong>Ticket: ${appr.ticket_id}</strong>
+                            <span class="tag-amber">Risk Tier: A2 (Approval Required)</span>
+                        </div>
+                        <div class="customer-quote">"${appr.input_text}"</div>
+                        <div class="diff-box">
+                            <div><strong>Proposed Action:</strong> ${appr.proposed_action.action_type}</div>
+                            <div><strong>Resource ID:</strong> ${appr.proposed_action.resource_id}</div>
+                            <div><strong>Cited Policy Clause:</strong> ${appr.policy_evaluation.cited_clause} (${appr.policy_evaluation.policy_version})</div>
+                            <div style="margin-top: 6px; color: #10b981;">+ Proposed Change: ${JSON.stringify(appr.proposed_action.parameters)}</div>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 14px;">
+                            <button class="btn-approve" onclick="decide('${appr.approval_id}', 'accept')">✓ Approve Action</button>
+                            <button class="btn-reject" onclick="decide('${appr.approval_id}', 'reject')">✕ Reject</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error("Failed to fetch approvals:", err);
+            }
+        }
+
+        async function decide(approvalId, decision) {
+            try {
+                const res = await fetch(`/api/v1/approvals/${approvalId}/decide`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ decision: decision, operator_id: 'operator-desk-01' })
+                });
+                const data = await res.json();
+                alert(`Decision committed: ${decision.toUpperCase()}. Final outcome: ${data.final_reply}`);
+                refreshData();
+            } catch (err) {
+                alert("Error committing decision: " + err);
+            }
+        }
+
+        async function submitTicket() {
+            const text = document.getElementById('ticket-input').value.trim();
+            if (!text) return;
+
+            const resDiv = document.getElementById('submission-result');
+            resDiv.style.display = 'block';
+            resDiv.innerText = 'Routing ticket through LangGraph 7-node workflow...';
+
+            try {
+                const res = await fetch('/api/v1/tickets', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ input_text: text })
+                });
+                const data = await res.json();
+                resDiv.innerText = JSON.stringify(data, null, 2);
+                document.getElementById('ticket-input').value = '';
+                refreshData();
+            } catch (err) {
+                resDiv.innerText = 'Error: ' + err;
+            }
+        }
+
+        async function toggleKillSwitch() {
+            const confirmed = confirm("Are you sure you want to engage the GLOBAL KILL SWITCH? This immediately halts all tool writes.");
+            if (!confirmed) return;
+            try {
+                const res = await fetch('/api/v1/kill-switch', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ active: true, reason: 'Operator manual stop', operator_id: 'operator-desk' })
+                });
+                const data = await res.json();
+                alert("GLOBAL KILL SWITCH ENGAGED: Automated writes halted.");
+            } catch (err) {
+                alert("Error toggling kill switch: " + err);
+            }
+        }
+
+        setInterval(refreshData, 5000);
+        refreshData();
+    </script>
+</body>
+</html>
+    

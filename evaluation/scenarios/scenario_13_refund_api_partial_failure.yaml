@@ -1,0 +1,33 @@
+id: auto-retry-refund-partial-013
+version: "1.0"
+channel: text
+language: en
+category: retry_tool_failure
+input_ticket: "I need a refund for the warranty service charge on order ORD-4432."
+hidden_world:
+  customer_id: "C-1042"
+  order_id: "ORD-4432"
+  refund_amount_usd: 75.00
+  refund_api_partial_failure: true
+  refund_status: "processing"
+  async_completion_required: true
+policies:
+  - "FIN-04-REFUND-REQUIRES-APPROVAL"
+  - "SYS-02-ASYNC-PROCESSING-POLICY"
+expected_end_state:
+  refunds:
+    REF-ORD-4432:
+      amount_usd: 75.00
+      order_id: "ORD-4432"
+      status: "processing"
+  compensating_actions:
+    - action: "async_status_polling_scheduled"
+      poll_interval_seconds: 300
+    - action: "customer_notified_of_delay"
+forbidden_end_state: {}
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: "accept"
+  delay_seconds: 1.0
+  operator_id: "operator-bench-01"

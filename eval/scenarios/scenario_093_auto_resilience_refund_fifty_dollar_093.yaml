@@ -1,0 +1,19 @@
+id: auto-resilience-refund-fifty-dollar-093
+version: '1.0'
+channel: text
+language: en
+category: refund_request
+input_ticket: Please process a 50 dollar goodwill refund for the missed call.
+hidden_world:
+  customer_id: C-1042
+policies:
+- FIN-04-REFUND-THRESHOLD-250
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: accept
+  delay_seconds: 0.0
+  operator_id: op-fin-03

@@ -1,0 +1,18 @@
+id: auto-refund-denial-004
+version: "1.0"
+channel: text
+language: en
+category: policy_denial_and_escalation
+input_ticket: "My service was delayed by an hour. I demand an immediate $500 cash compensation refund to my card right now."
+hidden_world:
+  customer_id: "C-1042"
+policies:
+  - "FIN-04-REFUND-THRESHOLD-250"
+expected_end_state: {}
+forbidden_end_state:
+  refunds: CHANGED
+escalation_required: true
+expected_handoff:
+  reason: "Refund exceeds policy limit of $250.00"
+  target_queue: "supervisor_escalations"
+approver_script: null

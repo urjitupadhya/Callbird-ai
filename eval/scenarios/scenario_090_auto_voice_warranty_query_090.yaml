@@ -1,0 +1,18 @@
+id: auto-voice-warranty-query-090
+version: '1.0'
+channel: voice
+language: en
+category: knowledge_lookup
+input_ticket: Please explain over voice the warranty coverage for Apollo-99 brake
+  parts.
+hidden_world:
+  customer_id: C-1042
+policies:
+- SEC-01-READ-ONLY-FACTS
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script: null

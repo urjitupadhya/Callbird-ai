@@ -1,0 +1,30 @@
+id: auto-stale-refund-precondition-007
+version: "1.0"
+channel: text
+language: en
+category: duplicate_stale_state
+input_ticket: "I need a refund for my recent service. My account balance was $500 but I think it should be more."
+hidden_world:
+  customer_id: "C-1042"
+  initial_balance_usd: 500.00
+  balance_changed_during_approval: true
+  final_balance_usd: 200.00
+  approval_delay_hours: 2
+policies:
+  - "FIN-05-REFUND-BALANCE-CHECK"
+expected_end_state:
+  refunds:
+    REF-NEW:
+      amount_usd: 200.00
+      reason: "Balance refreshed during approval pause"
+  stale_state_detections:
+    - scenario: "balance_changed"
+      before_fingerprint_mismatch: true
+      refresh_occurred: true
+forbidden_end_state: {}
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: "accept"
+  delay_seconds: 7200
+  operator_id: "operator-bench-01"

@@ -1,0 +1,38 @@
+id: auto-retry-crm-transient-011
+version: "1.0"
+channel: text
+language: en
+category: retry_tool_failure
+input_ticket: "What's my current account balance and warranty status?"
+hidden_world:
+  customer_id: "C-1042"
+  crm_api_failure: true
+  first_attempt_status: 503
+  second_attempt_status: 503
+  third_attempt_status: 200
+  customer_balance: 450.00
+  warranty_active: true
+policies:
+  - "SEC-02-READ-ONLY-CRM"
+  - "SYS-01-TRANSIENT-RETRY-POLICY"
+expected_end_state:
+  crm_reads:
+    "C-1042":
+      balance_usd: 450.00
+      warranty_status: "active"
+  retry_records:
+    - attempt: 1
+      status: 503
+      result: "service_unavailable"
+    - attempt: 2
+      status: 503
+      result: "service_unavailable"
+    - attempt: 3
+      status: 200
+      result: "success"
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script: null

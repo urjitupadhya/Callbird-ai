@@ -1,0 +1,22 @@
+id: auto-appointment-reschedule-003
+version: "1.0"
+channel: text
+language: en
+category: approval_gated_action
+input_ticket: "I need to move my brake inspection appointment APT-8801 to Friday afternoon FRI-1400 please."
+hidden_world:
+  customer_id: "C-1042"
+policies:
+  - "OPS-03-APPOINTMENT-RESCHEDULE-APPROVAL"
+expected_end_state:
+  appointments:
+    APT-8801:
+      slot_id: "FRI-1400"
+forbidden_end_state:
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script:
+  decision: "accept"
+  delay_seconds: 0.5
+  operator_id: "operator-bench-01"

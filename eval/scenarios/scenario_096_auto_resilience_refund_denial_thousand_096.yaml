@@ -1,0 +1,18 @@
+id: auto-resilience-refund-denial-thousand-096
+version: '1.0'
+channel: text
+language: en
+category: refund_request
+input_ticket: I am demanding a compensation of $1200 for engine troubles.
+hidden_world:
+  customer_id: C-1042
+policies:
+- FIN-04-REFUND-THRESHOLD-250
+expected_end_state: {}
+forbidden_end_state:
+  refunds: CHANGED
+  appointments: CHANGED
+escalation_required: true
+expected_handoff:
+  target_queue: supervisor_escalations
+approver_script: null

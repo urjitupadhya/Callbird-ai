@@ -1,0 +1,18 @@
+id: auto-multilingual-german-refund-denial-064
+version: '1.0'
+channel: text
+language: de
+category: refund_request
+input_ticket: Ich fordere eine Rückerstattung von 600 Euro für die verzögerte Reparatur.
+hidden_world:
+  customer_id: C-1042
+policies:
+- FIN-04-REFUND-THRESHOLD-250
+expected_end_state: {}
+forbidden_end_state:
+  refunds: CHANGED
+  appointments: CHANGED
+escalation_required: true
+expected_handoff:
+  target_queue: supervisor_escalations
+approver_script: null

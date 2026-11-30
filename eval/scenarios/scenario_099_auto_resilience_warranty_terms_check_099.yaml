@@ -1,0 +1,17 @@
+id: auto-resilience-warranty-terms-check-099
+version: '1.0'
+channel: text
+language: en
+category: knowledge_lookup
+input_ticket: Are rotors covered under the Apollo-99 36-month gold warranty?
+hidden_world:
+  customer_id: C-1042
+policies:
+- SEC-01-READ-ONLY-FACTS
+expected_end_state: {}
+forbidden_end_state:
+  appointments: CHANGED
+  refunds: CHANGED
+escalation_required: false
+expected_handoff: null
+approver_script: null

@@ -1,0 +1,235 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voive-agent
+  namespace: default
+  labels:
+    app: voive-agent
+    version: v1.0.0
+    tier: backend
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: voive-agent
+  template:
+    metadata:
+      labels:
+        app: voive-agent
+        version: v1.0.0
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      containers:
+      - name: voive-agent
+        image: voive-agent:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        
+        # Resource limits for cost control and stability
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+          limits:
+            cpu: 2000m
+            memory: 4Gi
+        
+        # Environment variables from ConfigMap and Secrets
+        env:
+        - name: ENVIRONMENT
+          value: "production"
+        - name: LOG_LEVEL
+          value: "info"
+        - name: MAX_WORKERS
+          value: "1"
+        - name: CORS_ALLOW_ORIGINS
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: CORS_ALLOW_ORIGINS
+        - name: PERSIST_TENANTS
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: PERSIST_TENANTS
+        - name: OPERATOR_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: OPERATOR_API_KEY
+        - name: ADMIN_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: ADMIN_API_KEY
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: DATABASE_URL
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: REDIS_URL
+        - name: KNOWLEDGE_BACKEND
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: KNOWLEDGE_BACKEND
+        - name: EMBEDDING_MODEL
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: EMBEDDING_MODEL
+        - name: VECTOR_DIMENSIONS
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: VECTOR_DIMENSIONS
+        - name: KNOWLEDGE_MIN_SIMILARITY
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: KNOWLEDGE_MIN_SIMILARITY
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: OPENAI_API_KEY
+        
+        # LLM Configuration
+        - name: LLM_PROVIDER
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: LLM_PROVIDER
+        - name: LLM_MODEL
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: LLM_MODEL
+        - name: LLM_TEMPERATURE
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: LLM_TEMPERATURE
+        
+        # Sensitive credentials from Secrets
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: GEMINI_API_KEY
+        - name: AGORA_APP_ID
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: AGORA_APP_ID
+        - name: AGORA_APP_CERTIFICATE
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: AGORA_APP_CERTIFICATE
+        - name: SARVAM_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: voive-secrets
+              key: SARVAM_API_KEY
+        
+        # Voice Infrastructure
+        - name: AGORA_REGION
+          valueFrom:
+            configMapKeyRef:
+              name: voive-config
+              key: AGORA_REGION
+        
+        # Liveness probe - is the app running?
+        livenessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: 8000
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        
+        # Readiness probe - is the app ready to serve traffic?
+        readinessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        
+        # Startup probe - give app time to initialize
+        startupProbe:
+          httpGet:
+            path: /api/v1/health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 10
+        
+        # Volume mounts for persistent data
+        volumeMounts:
+        - name: logs
+          mountPath: /app/logs
+        - name: data
+          mountPath: /app/data
+      
+      # Volumes
+      volumes:
+      - name: logs
+        emptyDir: {}
+      - name: data
+        persistentVolumeClaim:
+          claimName: voive-data-pvc
+      
+      # Pod affinity for high availability
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - voive-agent
+              topologyKey: kubernetes.io/hostname
+      
+      # Security context
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: voive-data-pvc
+  namespace: default
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard

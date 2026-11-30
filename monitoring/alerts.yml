@@ -1,0 +1,240 @@
+# Prometheus Alert Rules for Voive Agent
+# Defines alerting conditions for latency, errors, cost, and system health
+
+groups:
+  - name: voive_latency_alerts
+    interval: 30s
+    rules:
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, rate(voive_call_duration_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          component: latency
+        annotations:
+          summary: "High p95 latency detected"
+          description: "P95 call latency is {{ $value }}s (threshold: 2s) for tenant {{ $labels.tenant }}"
+          runbook: "Check system resources and LLM provider status"
+
+      - alert: HighLatencyP99
+        expr: histogram_quantile(0.99, rate(voive_call_duration_seconds_bucket[5m])) > 5
+        for: 5m
+        labels:
+          severity: critical
+          component: latency
+        annotations:
+          summary: "Critical p99 latency detected"
+          description: "P99 call latency is {{ $value }}s (threshold: 5s) for tenant {{ $labels.tenant }}"
+          runbook: "Immediate investigation required. Check for system bottlenecks."
+
+      - alert: LLMHighLatency
+        expr: histogram_quantile(0.95, rate(voive_llm_latency_seconds_bucket[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+          component: llm
+        annotations:
+          summary: "High LLM latency"
+          description: "LLM p95 latency is {{ $value }}s for {{ $labels.provider }}/{{ $labels.model }}"
+          runbook: "Check LLM provider status and rate limits"
+
+      - alert: STTHighLatency
+        expr: histogram_quantile(0.95, rate(voive_stt_latency_seconds_bucket[5m])) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          component: stt
+        annotations:
+          summary: "High STT latency"
+          description: "STT p95 latency is {{ $value }}s for {{ $labels.provider }}"
+          runbook: "Check STT provider status and network connectivity"
+
+      - alert: TTSHighLatency
+        expr: histogram_quantile(0.95, rate(voive_tts_latency_seconds_bucket[5m])) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          component: tts
+        annotations:
+          summary: "High TTS latency"
+          description: "TTS p95 latency is {{ $value }}s for {{ $labels.provider }}"
+          runbook: "Check TTS provider status and audio generation pipeline"
+
+  - name: voive_error_alerts
+    interval: 30s
+    rules:
+      - alert: HighErrorRate
+        expr: rate(voive_calls_total{status="failed"}[5m]) / rate(voive_calls_total[5m]) > 0.01
+        for: 5m
+        labels:
+          severity: warning
+          component: reliability
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value | humanizePercentage }} for tenant {{ $labels.tenant }}"
+          runbook: "Check application logs and error types"
+
+      - alert: CriticalErrorRate
+        expr: rate(voive_calls_total{status="failed"}[5m]) / rate(voive_calls_total[5m]) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+          component: reliability
+        annotations:
+          summary: "Critical error rate detected"
+          description: "Error rate is {{ $value | humanizePercentage }} for tenant {{ $labels.tenant }}"
+          runbook: "Immediate investigation required. Consider kill switch."
+
+      - alert: ComponentErrors
+        expr: rate(voive_errors_total[5m]) > 1
+        for: 5m
+        labels:
+          severity: warning
+          component: "{{ $labels.component }}"
+        annotations:
+          summary: "Elevated errors in {{ $labels.component }}"
+          description: "{{ $labels.error_type }} errors at {{ $value }}/sec in {{ $labels.component }}"
+          runbook: "Investigate component logs and dependencies"
+
+  - name: voive_cost_alerts
+    interval: 60s
+    rules:
+      - alert: HighHourlyCost
+        expr: increase(voive_cost_total[1h]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          component: cost
+        annotations:
+          summary: "High hourly cost"
+          description: "Hourly cost is ${{ $value }} for {{ $labels.provider }}/{{ $labels.service }}"
+          runbook: "Review usage patterns and cost optimization"
+
+      - alert: DailyCostExceeded
+        expr: increase(voive_cost_total[24h]) > 100
+        for: 10m
+        labels:
+          severity: critical
+          component: cost
+        annotations:
+          summary: "Daily cost budget exceeded"
+          description: "24h cost is ${{ $value }} (budget: $100) for {{ $labels.tenant }}"
+          runbook: "Review tenant usage and consider rate limiting"
+
+      - alert: PerCallCostHigh
+        expr: rate(voive_cost_total[10m]) / rate(voive_calls_total[10m]) > 0.10
+        for: 10m
+        labels:
+          severity: warning
+          component: cost
+        annotations:
+          summary: "High per-call cost"
+          description: "Average cost per call is ${{ $value }} (threshold: $0.10)"
+          runbook: "Check for inefficient provider usage or token bloat"
+
+  - name: voive_availability_alerts
+    interval: 30s
+    rules:
+      - alert: ServiceDown
+        expr: up{job="voive-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: availability
+        annotations:
+          summary: "Voive API service is down"
+          description: "Service {{ $labels.instance }} is not responding"
+          runbook: "Check service health and restart if necessary"
+
+      - alert: NoMetrics
+        expr: absent(voive_calls_total)
+        for: 1m
+        labels:
+          severity: critical
+          component: monitoring
+        annotations:
+          summary: "No metrics being collected"
+          description: "Prometheus is not receiving metrics from Voive API"
+          runbook: "Check metrics endpoint and Prometheus configuration"
+
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes / 1e9 > 2
+        for: 10m
+        labels:
+          severity: warning
+          component: infrastructure
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value }}GB (threshold: 2GB)"
+          runbook: "Check for memory leaks and consider scaling"
+
+  - name: voive_tenant_alerts
+    interval: 60s
+    rules:
+      - alert: TenantQuotaWarning
+        expr: voive_quota_usage{quota_type="calls_monthly"} / on(tenant) group_left voive_quota_usage{quota_type="calls_limit"} > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          component: quota
+        annotations:
+          summary: "Tenant approaching quota limit"
+          description: "Tenant {{ $labels.tenant }} has used {{ $value | humanizePercentage }} of monthly quota"
+          runbook: "Notify tenant and prepare for quota enforcement"
+
+      - alert: TenantQuotaExceeded
+        expr: voive_quota_usage{quota_type="calls_monthly"} >= on(tenant) group_left voive_quota_usage{quota_type="calls_limit"}
+        for: 1m
+        labels:
+          severity: critical
+          component: quota
+        annotations:
+          summary: "Tenant quota exceeded"
+          description: "Tenant {{ $labels.tenant }} has exceeded monthly quota"
+          runbook: "Enforce rate limiting and notify tenant"
+
+      - alert: TenantConcurrentCallsHigh
+        expr: voive_active_calls > 5
+        for: 10m
+        labels:
+          severity: warning
+          component: concurrency
+        annotations:
+          summary: "High concurrent calls for tenant"
+          description: "Tenant {{ $labels.tenant }} has {{ $value }} active calls"
+          runbook: "Monitor for abuse or unexpected traffic spike"
+
+  - name: voive_sla_alerts
+    interval: 30s
+    rules:
+      - alert: SLAViolation
+        expr: |
+          (
+            sum(rate(voive_call_duration_seconds_bucket{le="2"}[5m])) by (tenant)
+            /
+            sum(rate(voive_call_duration_seconds_count[5m])) by (tenant)
+          ) < 0.95
+        for: 10m
+        labels:
+          severity: critical
+          component: sla
+        annotations:
+          summary: "SLA violation: <95% calls under 2s"
+          description: "Only {{ $value | humanizePercentage }} of calls under 2s for {{ $labels.tenant }}"
+          runbook: "SLA breach. Investigate latency issues immediately."
+
+      - alert: SuccessRateLow
+        expr: |
+          (
+            sum(rate(voive_calls_total{status="success"}[10m])) by (tenant)
+            /
+            sum(rate(voive_calls_total[10m])) by (tenant)
+          ) < 0.99
+        for: 10m
+        labels:
+          severity: warning
+          component: sla
+        annotations:
+          summary: "Success rate below 99%"
+          description: "Success rate is {{ $value | humanizePercentage }} for {{ $labels.tenant }}"
+          runbook: "Investigate error causes and service dependencies"

@@ -1,0 +1,517 @@
+[
+  {
+    "name": "home",
+    "desktop": {
+      "url": "http://localhost:3000/",
+      "title": "Callbird | Governed AI Voice Agents",
+      "scrollH": 48424,
+      "scrollW": 1440,
+      "interactive": 42,
+      "tiny": [
+        "Callbird 73x28",
+        "Product 52x20",
+        "Pricing 46x20",
+        "Security 55x20",
+        " 12x12",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        " 8x8",
+        "Launch → 67x20"
+      ],
+      "h1": [
+        "Every call. Answered. Governed."
+      ],
+      "h1count": 1,
+      "navs": 2,
+      "links": [
+        "Skip to content -> #main-content",
+        "Callbird -> /",
+        "Product -> /product",
+        "Pricing -> /pricing",
+        "Security -> /security",
+        "Launch console -> /console",
+        "Launch the console -> /console",
+        "Launch the console -> /console",
+        "Launch → -> /",
+        "View → -> /dashboard",
+        "Open → -> /operator",
+        "Launch the console -> /console",
+        "Book a demo -> /contact",
+        "See the Operator Desk -> /operator",
+        "Privacy -> /privacy",
+        "Security -> /security",
+        "Contact -> /contact"
+      ]
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "tiny": 28,
+      "interactive": 37
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 2,
+        "samples": [
+          ".text-danger-crimson:nth-child(3) :: Fix any of the following:   Element has insufficient color contrast of 2.53 (foreground color: #94293e, background color: #05070d, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          ".text-danger-crimson:nth-child(4) :: Fix any of the following:   Element has insufficient color contrast of 2.53 (foreground color: #94293e, background color: #05070d, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "console-next",
+    "desktop": {
+      "url": "http://localhost:3000/console",
+      "title": "Callbird | Governed AI Voice Agents",
+      "scrollH": 900,
+      "scrollW": 1440,
+      "interactive": 24,
+      "tiny": [
+        "Pipeline 58x20",
+        "Telemetry 65x18",
+        "Ledger 43x18",
+        "Policies 58x18",
+        "Test: $150 Claim 173x25",
+        "Test: $350 Claim 173x25",
+        "Test: $10,000 Hack 173x25",
+        "Approve & Sign 146x30",
+        "Reject Claim 146x30"
+      ],
+      "h1": [],
+      "h1count": 0,
+      "navs": 1,
+      "links": [
+        "⚡ CALLBIRD // GOV-EXECDEMO -> /",
+        "Exit Console -> /"
+      ]
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "tiny": 3,
+      "interactive": 19
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 9,
+        "samples": [
+          ".text-slate-500.text-\\[10px\\] :: Fix any of the following:   Element has insufficient color contrast of 3.89 (foreground color: #64748b, background color: #0d1322, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+          ".pl-2 :: Fix any of the following:   Element has insufficient color contrast of 3.92 (foreground color: #64748b, background color: #0d1221, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          ".animate-pulse.text-\\[\\#06B6D4\\].text-\\[10px\\] :: Fix any of the following:   Element has insufficient color contrast of 3.79 (foreground color: #087b94, background color: #0d1221, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "studio",
+    "desktop": {
+      "url": "http://localhost:8000/studio",
+      "title": "Studio | Callbird",
+      "scrollH": 900,
+      "scrollW": 1440,
+      "interactive": 131,
+      "tiny": [
+        "MORE TOOLS 241x26",
+        "Rachel (24kHz) 83x15",
+        "$250 Bound 68x15",
+        "▶ Preview Voice 128x29",
+        "All Roles 73x30",
+        "🎧 Customer Support (4) 164x30",
+        "💼 Executive Advisor (5) 162x30",
+        "🔧 Technical (2) 113x30",
+        "⚡ Dispatch (2) 109x30",
+        "💳 Financial (1) 110x30",
+        "✓ Active Voice 111x28",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "Use Voice 84x26",
+        "↺ Reset Defaults 85x28"
+      ],
+      "h1": [
+        "Callbird Voice Studio"
+      ],
+      "h1count": 1,
+      "navs": 0,
+      "links": [
+        "Home -> no-href",
+        "Voices 14 VOICES -> no-href",
+        "Test Call Simulator -> no-href",
+        "Policy & Guardrails -> no-href",
+        "Operator Desk 0 -> /operator",
+        "Telephony & ROI -> no-href",
+        "Governance & Flow -> no-href",
+        "Benchmark & Evals -> no-href",
+        "Transcripts & Audio -> /dashboard#transcripts"
+      ]
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [
+        "Home",
+        "Voices 14 VOICES",
+        "Test Call Simulator",
+        "Policy & Guardrails",
+        "Operator Desk 0",
+        "MORE TOOLS",
+        "Telephony & ROI",
+        "Governance & Flow",
+        "Benchmark & Evals",
+        "Transcripts & Audio",
+        "🌙 Switch to dark",
+        "🛡️ Governance & Flow",
+        "📊 Telephony & ROI",
+        "🇮🇳 Indian & Hindi (7)",
+        "🇩🇪 Deutsch (1)"
+      ],
+      "tiny": 68,
+      "interactive": 131
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 11,
+        "samples": [
+          "#nav-voices > .nav-badge-new :: Fix any of the following:   Element has insufficient color contrast of 1.65 (foreground color: #34d399, background color: #d9f4eb, font size: 7.8pt (10.4px), font weight: bold). Expected contrast ratio of 4.5:1",
+          ".nav-group-title :: Fix any of the following:   Element has insufficient color contrast of 3.58 (foreground color: #788c80, background color: #ffffff, font size: 8.2pt (10.88px), font weight: bold). Expected contrast ratio of 4.5:1",
+          ".hero-industry-badge :: Fix any of the following:   Element has insufficient color contrast of 2.25 (foreground color: #10b981, background color: #e2f6ef, font size: 8.9pt (11.84px), font weight: bold). Expected contrast ratio of 4.5:1"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "n": 1,
+        "samples": [
+          "#guardrails-text :: Fix any of the following:   Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element has no placeholder attribute   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "n": 1,
+        "samples": [
+          ".phone-quick-prompts :: Fix any of the following:   Element should have focusable content   Element should be focusable"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "landing-static",
+    "desktop": {
+      "url": "http://localhost:8080/frontend/public/landing.html",
+      "title": "CALLBIRD // GOV-EXEC — Every call. Answered. Governed.",
+      "scrollH": 1388,
+      "scrollW": 1440,
+      "interactive": 4,
+      "tiny": [],
+      "h1": [
+        "Every call. Answered. Governed."
+      ],
+      "h1count": 1,
+      "navs": 0,
+      "links": [
+        "terminal CALLBIRD // GOV-EXEC -> /",
+        "Launch Governed Console terminal -> /console",
+        "Experience Live Governed Call graphic_eq -> /console",
+        "code_blocks Inspect Deterministic AST [  -> /console"
+      ]
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "tiny": 1,
+      "interactive": 4
+    },
+    "axe": []
+  },
+  {
+    "name": "operator",
+    "desktop": {
+      "url": "http://localhost:8000/operator",
+      "title": "Operator desk | Callbird",
+      "scrollH": 900,
+      "scrollW": 1440,
+      "interactive": 6,
+      "tiny": [
+        "Submit Ticket to Graph 298x31"
+      ],
+      "h1": [],
+      "h1count": 0,
+      "navs": 0,
+      "links": [
+        "🎛 Agent Studio -> /studio",
+        "📞 Call Center -> /dashboard"
+      ]
+    },
+    "mobile": {
+      "scrollW": 443,
+      "overflowX": false,
+      "offscreen": [],
+      "tiny": 1,
+      "interactive": 6
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 2,
+        "samples": [
+          ".btn-kill :: Fix any of the following:   Element has insufficient color contrast of 4.34 (foreground color: #ef4444, background color: #35161c, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1",
+          ".btn-submit :: Fix any of the following:   Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "dashboard",
+    "desktop": {
+      "url": "http://localhost:8000/dashboard",
+      "title": "Call Center | Callbird",
+      "scrollH": 900,
+      "scrollW": 1440,
+      "interactive": 19,
+      "tiny": [],
+      "h1": [
+        "Call Center"
+      ],
+      "h1count": 1,
+      "navs": 0,
+      "links": [
+        "Agent Studio -> /studio",
+        "Voice Library 10 VOICES -> /studio#voice-studio-card",
+        "Live Call Center -> /dashboard",
+        "Operator Desk -> /operator",
+        "Knowledge Base -> /studio#guardrails-card",
+        "Benchmark & Evals -> /studio",
+        "Deploy & Channels -> /dashboard",
+        "DID & Phone Lines -> /dashboard",
+        "Call Transcripts & Audio -> /dashboard",
+        "CRM & ZIWO Webhooks -> /operator",
+        "← Back to Agent Studio -> /studio",
+        "Agent Studio -> /studio",
+        "🛡️ Operator Desk -> /operator"
+      ]
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [
+        "← Back to Agent Studio",
+        "Agent Studio",
+        "🌙 Switch to dark",
+        "⟳ Refresh",
+        "+ Simulate Call",
+        "🛡️ Operator Desk",
+        "",
+        "▶ Run Simulation"
+      ],
+      "tiny": 11,
+      "interactive": 19
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 18,
+        "samples": [
+          ".brand-name > span :: Fix any of the following:   Element has insufficient color contrast of 4.37 (foreground color: #257c52, background color: #e5efea, font size: 7.8pt (10.4px), font weight: bold). Expected contrast ratio of 4.5:1",
+          ".brand-status > span:nth-child(2) :: Fix any of the following:   Element has insufficient color contrast of 3.07 (foreground color: #7c9a86, background color: #ffffff, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1",
+          ".nav-group:nth-child(2) > .nav-group-title :: Fix any of the following:   Element has insufficient color contrast of 2.22 (foreground color: #9db3a4, background color: #ffffff, font size: 8.2pt (10.88px), font weight: bold). Expected contrast ratio of 4.5:1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "pricing",
+    "desktop": {
+      "url": "http://localhost:8080/frontend/pricing.html",
+      "title": "Pricing - Voive Agent",
+      "scrollH": 2330,
+      "scrollW": 1440,
+      "interactive": 4,
+      "tiny": [
+        "← Back to Home 131x21"
+      ],
+      "h1": [
+        "Choose Your Plan"
+      ],
+      "h1count": 1,
+      "navs": 0,
+      "links": [
+        "← Back to Home -> /"
+      ]
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "tiny": 1,
+      "interactive": 4
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 14,
+        "samples": [
+          ".pricing-card:nth-child(1) > .tier-description :: Fix any of the following:   Element has insufficient color contrast of 4.41 (foreground color: #787878, background color: #ffffff, font size: 11.4pt (15.2px), font weight: normal). Expected contrast ratio of 4.5:1",
+          ".pricing-card:nth-child(1) > .price-period :: Fix any of the following:   Element has insufficient color contrast of 4.41 (foreground color: #787878, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          ".secondary :: Fix any of the following:   Element has insufficient color contrast of 3.66 (foreground color: #667eea, background color: #ffffff, font size: 13.2pt (17.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin",
+    "desktop": {
+      "url": "http://localhost:8080/frontend/admin-dashboard.html",
+      "title": "Admin Dashboard - Voive Agent",
+      "scrollH": 900,
+      "scrollW": 1440,
+      "interactive": 2,
+      "tiny": [],
+      "h1": [
+        "🛡️ Admin Dashboard"
+      ],
+      "h1count": 1,
+      "navs": 0,
+      "links": []
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "tiny": 0,
+      "interactive": 2
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 3,
+        "samples": [
+          "#authSection > p:nth-child(2) :: Fix any of the following:   Element has insufficient color contrast of 4.04 (foreground color: #787878, background color: #f5f5f5, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "button :: Fix any of the following:   Element has insufficient color contrast of 3.66 (foreground color: #ffffff, background color: #667eea, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "p:nth-child(4) :: Fix any of the following:   Element has insufficient color contrast of 4.04 (foreground color: #787878, background color: #f5f5f5, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "voice-selector",
+    "desktop": {
+      "url": "http://localhost:8080/frontend/voice-selector.html",
+      "title": "Voice Selection - Voive Agent",
+      "scrollH": 900,
+      "scrollW": 1440,
+      "interactive": 4,
+      "tiny": [],
+      "h1": [
+        "🎙️ Choose Your Voice"
+      ],
+      "h1count": 1,
+      "navs": 0,
+      "links": []
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "tiny": 0,
+      "interactive": 4
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 4,
+        "samples": [
+          ".subtitle :: Fix any of the following:   Element has insufficient color contrast of 4.01 (foreground color: #718096, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          ".active :: Fix any of the following:   Element has insufficient color contrast of 3.66 (foreground color: #ffffff, background color: #667eea, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "button[data-lang=\"en\"] :: Fix any of the following:   Element has insufficient color contrast of 4.01 (foreground color: #718096, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "voice-client",
+    "desktop": {
+      "url": "http://localhost:8080/frontend/voice-client.html",
+      "title": "Voive Agent - Voice Client",
+      "scrollH": 900,
+      "scrollW": 1440,
+      "interactive": 3,
+      "tiny": [],
+      "h1": [
+        "🎙️ Voive Agent"
+      ],
+      "h1count": 1,
+      "navs": 0,
+      "links": []
+    },
+    "mobile": {
+      "scrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "tiny": 0,
+      "interactive": 3
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 2,
+        "samples": [
+          "#status :: Fix any of the following:   Element has insufficient color contrast of 3.68 (foreground color: #ffffff, background color: #f44336, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "#connectBtn :: Fix any of the following:   Element has insufficient color contrast of 3.66 (foreground color: #ffffff, background color: #667eea, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        ]
+      }
+    ]
+  }
+]
