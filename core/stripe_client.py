@@ -7,7 +7,10 @@ Provides helper methods for Stripe API operations including:
 - Invoice generation
 """
 
-import stripe
+try:
+    import stripe
+except ImportError:
+    stripe = None
 import os
 import logging
 from typing import Optional, Dict, Any, List
@@ -22,7 +25,9 @@ class StripeClient:
     def __init__(self, api_key: Optional[str] = None):
         """Initialize Stripe client with API key from environment."""
         self.api_key = api_key or os.getenv("STRIPE_API_KEY")
-        if not self.api_key:
+        if not stripe:
+            logger.warning("stripe package not installed - billing features will not work")
+        elif not self.api_key:
             logger.warning("STRIPE_API_KEY not set - billing features will not work")
         else:
             stripe.api_key = self.api_key
